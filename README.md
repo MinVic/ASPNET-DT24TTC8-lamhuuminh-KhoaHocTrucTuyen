@@ -46,7 +46,26 @@ ASPNET-DT24TTC8-lamhuuminh-KhoaHocTrucTuyen/
 ```
 
 ## 5. Hướng dẫn cài đặt nhanh
-1. Cài đặt **Visual Studio 2022+** (chọn workload *ASP.NET and web development*), **SQL Server** và **SSMS**.
-2. Mở SSMS, chạy tệp `setup/KhoaHocTrucTuyen.sql` để tạo cơ sở dữ liệu `KhoaHocTrucTuyenDB` và dữ liệu mẫu.
-3. Mở giải pháp trong thư mục `scr/` bằng Visual Studio 2022+, cập nhật chuỗi kết nối (`ConnectionString`) trong `Web.config` cho phù hợp với tên máy chủ SQL Server trên máy.
+1. Cài đặt **Visual Studio 2022+** (workload *ASP.NET and web development*, kèm *.NET Framework 4.8 development tools*), **SQL Server Express** và **SSMS**.
+2. Mở SSMS, chạy tệp `setup/KhoaHocTrucTuyen.sql` để tạo cơ sở dữ liệu `KhoaHocTrucTuyenDB` và dữ liệu mẫu. Lưu ý: chạy lại tệp này sẽ xóa dữ liệu cũ và tạo lại từ đầu.
+3. Mở `scr/KhoaHocTrucTuyen.sln` bằng Visual Studio. Nếu máy chủ SQL Server không phải `.\SQLEXPRESS`, sửa `Data Source` của chuỗi kết nối `KhoaHocTrucTuyenDB` trong `Web.config`.
 4. Nhấn `F5` để biên dịch và chạy ứng dụng.
+
+### Tài khoản dùng thử
+Mật khẩu của các tài khoản mẫu đều là `123456` (trong cơ sở dữ liệu chỉ lưu chuỗi băm).
+
+| Tên đăng nhập | Vai trò |
+|---|---|
+| `admin` | Admin |
+| `hv_cuong`, `hv_dung`, `hv_hung` | Học viên |
+
+Tài khoản `gv_an`, `gv_binh` là giảng viên gắn với khóa học, không dùng để đăng nhập.
+
+## 6. Tổ chức mã nguồn trong `scr/KhoaHocTrucTuyen`
+| Thư mục | Nội dung |
+|---|---|
+| Thư mục gốc, `Admin/`, `HocVien/` | Lớp trình bày: Master Page và các trang `.aspx` |
+| `BLL/` | Lớp xử lý nghiệp vụ, băm mật khẩu |
+| `DAL/` | Lớp truy cập dữ liệu, `DbHelper` và các câu lệnh SQL có tham số |
+| `Models/`, `Common/` | Lớp dữ liệu và xử lý vé đăng nhập |
+| `Content/`, `Scripts/`, `images/` | Bootstrap 5.3, CSS và ảnh bìa khóa học |
