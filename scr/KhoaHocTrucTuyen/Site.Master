@@ -1,0 +1,55 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="KhoaHocTrucTuyen.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title></title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/site.css" rel="stylesheet" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <form id="form1" runat="server" class="d-flex flex-column flex-grow-1">
+        <nav class="navbar navbar-expand-md navbar-dark thanh-chinh">
+            <div class="container">
+                <a class="navbar-brand fw-semibold" runat="server" href="~/Default.aspx">Khóa Học Trực Tuyến</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuChinh"
+                    aria-controls="menuChinh" aria-expanded="false" aria-label="Mở thực đơn">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuChinh">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Default.aspx">Trang chủ</a></li>
+                        <asp:PlaceHolder ID="phHocVien" runat="server" Visible="false">
+                            <li class="nav-item"><a class="nav-link" runat="server" href="~/HocVien/Default.aspx">Khóa học của tôi</a></li>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="phAdmin" runat="server" Visible="false">
+                            <li class="nav-item"><a class="nav-link" runat="server" href="~/Admin/Default.aspx">Quản trị</a></li>
+                        </asp:PlaceHolder>
+                    </ul>
+                    <asp:PlaceHolder ID="phKhach" runat="server">
+                        <div class="d-flex gap-2 py-2 py-md-0">
+                            <a class="btn btn-outline-light btn-sm" runat="server" href="~/DangNhap.aspx">Đăng nhập</a>
+                            <a class="btn btn-light btn-sm" runat="server" href="~/DangKy.aspx">Đăng ký</a>
+                        </div>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="phThanhVien" runat="server" Visible="false">
+                        <div class="d-flex align-items-center gap-3 py-2 py-md-0">
+                            <span class="text-white"><asp:Literal ID="litHoTen" runat="server" Mode="Encode" /></span>
+                            <asp:LinkButton ID="btnDangXuat" runat="server" CssClass="btn btn-outline-light btn-sm"
+                                CausesValidation="false" OnClick="btnDangXuat_Click">Đăng xuất</asp:LinkButton>
+                        </div>
+                    </asp:PlaceHolder>
+                </div>
+            </div>
+        </nav>
+        <main class="container py-4 flex-grow-1">
+            <asp:ContentPlaceHolder ID="NoiDung" runat="server" />
+        </main>
+        <footer class="border-top py-3 text-secondary small">
+            <div class="container">Đồ án Chuyên đề ASP.NET, Trường Đại học Trà Vinh. Lâm Hữu Minh, lớp DT24TTC8.</div>
+        </footer>
+    </form>
+    <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+</body>
+</html>
