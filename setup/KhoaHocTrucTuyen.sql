@@ -1,4 +1,4 @@
--- =========================================================================
+﻿-- =========================================================================
 -- CSDL: WEBSITE CHIA SẺ KHÓA HỌC TRỰC TUYẾN (Chuyên đề ASP.NET - ĐH Trà Vinh)
 -- Sinh viên: Lâm Hữu Minh (MSSV: 170124943 - Lớp: DT24TTC8)
 -- Hệ quản trị CSDL: Microsoft SQL Server
@@ -116,13 +116,15 @@ GO
 -- DỮ LIỆU MẪU PHỤC VỤ KIỂM THỬ & BÁO CÁO
 -- =========================================================================
 
+-- Mật khẩu của mọi tài khoản mẫu là 123456, lưu dạng băm: PBKDF2-SHA256$số vòng$muối$kết quả.
+-- Tài khoản GiangVien chỉ là dữ liệu gắn với khóa học, website không cho đăng nhập.
 INSERT INTO dbo.NguoiDung (TenDangNhap, MatKhauHash, HoTen, Email, SoDienThoai, VaiTro) VALUES
-(N'admin',       N'123456', N'Lâm Hữu Minh',      N'minhlh040392@tvu-onschool.edu.vn', '0775299773', N'Admin'),
-(N'gv_an',       N'123456', N'Nguyễn Văn An',     N'an.nv@edushare.vn',                '0901234567', N'GiangVien'),
-(N'gv_binh',     N'123456', N'Trần Thị Bình',     N'binh.tt@edushare.vn',              '0902345678', N'GiangVien'),
-(N'hv_cuong',    N'123456', N'Lê Minh Cường',     N'cuong.lm@gmail.com',               '0913456789', N'HocVien'),
-(N'hv_dung',     N'123456', N'Phạm Thùy Dung',    N'dung.pt@gmail.com',                '0914567890', N'HocVien'),
-(N'hv_hung',     N'123456', N'Võ Quốc Hùng',      N'hung.vq@gmail.com',                '0915678901', N'HocVien');
+(N'admin',       N'PBKDF2-SHA256$600000$idUFS7jJhk9eIJAyUEoZ4A==$O6GeObgRLz+nESQ547AbZGvWF/PAzFAU4od9taSE5Eg=', N'Lâm Hữu Minh',      N'minhlh040392@tvu-onschool.edu.vn', '0775299773', N'Admin'),
+(N'gv_an',       N'PBKDF2-SHA256$600000$arMYSsl7bDOrXOCqAB0EWA==$zwqMe7IJ30o2x6ovmijH8SLKfUCMrWlbiwqC8Wru+WM=', N'Nguyễn Văn An',     N'an.nv@edushare.vn',                '0901234567', N'GiangVien'),
+(N'gv_binh',     N'PBKDF2-SHA256$600000$JASo56uPn34NzCKgsFOpkw==$+KtuylDDcT2Ldn2GGC05a8OvNn4GXCsmHuc7h/BQoUE=', N'Trần Thị Bình',     N'binh.tt@edushare.vn',              '0902345678', N'GiangVien'),
+(N'hv_cuong',    N'PBKDF2-SHA256$600000$7aLxy8gxHra3ReihKVTKYQ==$PdLeNXnKFZH+ljODP6Jb0tLNewUpOROSxlRwY1uxFic=', N'Lê Minh Cường',     N'cuong.lm@gmail.com',               '0913456789', N'HocVien'),
+(N'hv_dung',     N'PBKDF2-SHA256$600000$N5Mc1fT4i+wa9z4y7L01VQ==$2r1/q5ARLX4FbHhLBEMWK9tRkUF4COlbhMtrqdgVgaI=', N'Phạm Thùy Dung',    N'dung.pt@gmail.com',                '0914567890', N'HocVien'),
+(N'hv_hung',     N'PBKDF2-SHA256$600000$21PD8qhh/s110dsZArfacw==$dOE4a7O51L/VCMqr0xoJJd3p0MEM8vQFnqYfPIA1SQw=', N'Võ Quốc Hùng',      N'hung.vq@gmail.com',                '0915678901', N'HocVien');
 GO
 
 INSERT INTO dbo.DanhMuc (TenDM, MoTa) VALUES

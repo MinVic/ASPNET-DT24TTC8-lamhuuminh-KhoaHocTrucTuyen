@@ -1,0 +1,37 @@
+/* Màu chủ đạo: xanh #1f3a7a. Ghi đè màu nút và liên kết của Bootstrap. */
+:root {
+    --mau-chinh: #1f3a7a;
+    --bs-link-color-rgb: 31, 58, 122;
+    --bs-link-hover-color-rgb: 20, 38, 80;
+}
+
+.thanh-chinh {
+    background-color: var(--mau-chinh);
+}
+
+.btn-primary {
+    --bs-btn-bg: #1f3a7a;
+    --bs-btn-border-color: #1f3a7a;
+    --bs-btn-hover-bg: #142650;
+    --bs-btn-hover-border-color: #142650;
+    --bs-btn-active-bg: #142650;
+    --bs-btn-active-border-color: #142650;
+}
+
+.anh-bia {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.khung-bieu-mau {
+    max-width: 28rem;
+}
+
+.loi-nhap {
+    color: var(--bs-danger-text-emphasis);
+    font-size: .875rem;
+}
+
+.alert ul {
+    margin-bottom: 0;
+}
