@@ -20,7 +20,8 @@ Hệ thống **Website Chia sẻ Khóa học Trực tuyến** được xây dự
   - Tìm kiếm tương đối theo tên khóa học, giảng viên hoặc từ khóa.
   - Xem chi tiết khóa học, danh sách bài học, đăng ký học và gửi đánh giá (1–5 sao).
 - **Phía quản trị (Admin):**
-  - Quản lý danh mục khóa học, giảng viên, khóa học, bài học, người dùng và lượt đăng ký (CRUD đầy đủ).
+  - Quản lý danh mục, khóa học và bài học (thêm, sửa, xóa); khóa học đã có người đăng ký thì ẩn thay vì xóa.
+  - Thêm giảng viên, khóa và mở tài khoản, cập nhật trạng thái lượt đăng ký.
   - Báo cáo, thống kê: số lượng khóa học theo danh mục, lượt đăng ký theo tháng, top khóa học nổi bật, doanh thu dự kiến.
 
 ## 3. Công nghệ sử dụng
@@ -67,5 +68,6 @@ Tài khoản `gv_an`, `gv_binh` là giảng viên gắn với khóa học, khôn
 | Thư mục gốc, `Admin/`, `HocVien/` | Lớp trình bày: Master Page và các trang `.aspx` |
 | `BLL/` | Lớp xử lý nghiệp vụ, băm mật khẩu |
 | `DAL/` | Lớp truy cập dữ liệu, `DbHelper` và các câu lệnh SQL có tham số |
-| `Models/`, `Common/` | Lớp dữ liệu và xử lý vé đăng nhập |
+| `Models/`, `Common/` | Lớp dữ liệu, xử lý vé đăng nhập và các hàm dùng chung |
+| `Controls/` | Danh sách khóa học dạng thẻ, dùng ở trang chủ và trang tìm kiếm |
 | `Content/`, `Scripts/`, `images/` | Bootstrap 5.3, CSS và ảnh bìa khóa học |

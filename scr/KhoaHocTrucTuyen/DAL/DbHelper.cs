@@ -4,12 +4,25 @@ using System.Data.SqlClient;
 
 namespace KhoaHocTrucTuyen.DAL
 {
+    /// <summary>Kết quả của lệnh ghi dữ liệu có thể vi phạm ràng buộc.</summary>
+    public enum KetQuaGhi
+    {
+        ThanhCong,
+        TrungDuLieu,
+        ViPhamKhoaNgoai
+    }
+
     /// <summary>
     /// Nơi duy nhất mở kết nối đến SQL Server. Giá trị do người dùng nhập
     /// phải truyền qua SqlParameter, không nối vào chuỗi SQL.
     /// </summary>
     public static class DbHelper
     {
+        // Mã lỗi của SQL Server.
+        private const int LoiTrungKhoa = 2627;
+        private const int LoiTrungChiMuc = 2601;
+        private const int LoiKhoaNgoai = 547;
+
         private static SqlConnection TaoKetNoi()
         {
             return new SqlConnection(
@@ -24,11 +37,17 @@ namespace KhoaHocTrucTuyen.DAL
             return p;
         }
 
-        /// <summary>Tạo tham số INT.</summary>
-        public static SqlParameter SoThamSo(string ten, int giaTri)
+        /// <summary>Tạo tham số INT; giá trị null được ghi thành NULL.</summary>
+        public static SqlParameter SoThamSo(string ten, int? giaTri)
         {
-            SqlParameter p = new SqlParameter(ten, SqlDbType.Int);
-            p.Value = giaTri;
+            return ThamSo(ten, SqlDbType.Int, giaTri);
+        }
+
+        /// <summary>Tạo tham số với kiểu dữ liệu cho trước.</summary>
+        public static SqlParameter ThamSo(string ten, SqlDbType kieu, object giaTri)
+        {
+            SqlParameter p = new SqlParameter(ten, kieu);
+            p.Value = giaTri ?? System.DBNull.Value;
             return p;
         }
 
@@ -67,6 +86,31 @@ namespace KhoaHocTrucTuyen.DAL
                 cmd.Parameters.AddRange(thamSo);
                 cn.Open();
                 return cmd.ExecuteNonQuery();
+            }
+        }
+
+        /// <summary>
+        /// Chạy lệnh ghi và đổi lỗi vi phạm ràng buộc UNIQUE, khóa ngoại
+        /// thành kết quả để lớp nghiệp vụ báo cho người dùng.
+        /// </summary>
+        public static KetQuaGhi GhiDuLieu(string sql, params SqlParameter[] thamSo)
+        {
+            try
+            {
+                ThucThi(sql, thamSo);
+                return KetQuaGhi.ThanhCong;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == LoiTrungKhoa || ex.Number == LoiTrungChiMuc)
+                {
+                    return KetQuaGhi.TrungDuLieu;
+                }
+                if (ex.Number == LoiKhoaNgoai && ex.Message.Contains("FK_"))
+                {
+                    return KetQuaGhi.ViPhamKhoaNgoai;
+                }
+                throw;
             }
         }
     }

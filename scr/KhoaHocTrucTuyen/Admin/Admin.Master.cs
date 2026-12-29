@@ -9,6 +9,8 @@ namespace KhoaHocTrucTuyen.Admin
     {
         protected void Page_Init(object sender, EventArgs e)
         {
+            PhienDangNhap.ChanTaiKhoanBiKhoa();
+
             // Gắn ViewState với người đang đăng nhập để chống giả mạo yêu cầu (CSRF).
             Page.ViewStateUserKey = Context.User.Identity.Name;
         }
