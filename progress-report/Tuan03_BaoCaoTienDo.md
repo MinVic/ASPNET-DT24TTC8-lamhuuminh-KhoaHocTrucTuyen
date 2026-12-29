@@ -12,7 +12,7 @@
   - Thêm, sửa, xóa danh mục, khóa học (có ảnh bìa), bài học. Khóa học đã có người đăng ký thì chỉ được ẩn.
   - Thêm giảng viên, khóa và mở tài khoản, cập nhật trạng thái lượt đăng ký.
   - Thống kê theo danh mục, theo tháng và các khóa học nổi bật.
-- **Báo cáo đồ án:** soạn Chương 3 (Hiện thực hóa nghiên cứu).
+- **Báo cáo đồ án:** soạn Chương 3 (Hiện thực hóa nghiên cứu), khớp với các chức năng đã cài đặt.
 
 ## 2. Kết quả kiểm tra
 - Mã nguồn biên dịch thành công với thư viện tham chiếu .NET Framework 4.8.
@@ -20,7 +20,6 @@
 
 ## 3. Công việc chưa hoàn thành
 - Chưa chạy thử các chức năng mới của Tuần 03 trên Visual Studio 2022.
-- Chương 3 còn ghi một số chức năng là "Thiết kế", cần cập nhật thành "Đã cài đặt".
 
 ## 4. Kế hoạch tiếp theo
 - Chạy thử toàn bộ website trên Visual Studio 2022 và chụp ảnh kết quả.
