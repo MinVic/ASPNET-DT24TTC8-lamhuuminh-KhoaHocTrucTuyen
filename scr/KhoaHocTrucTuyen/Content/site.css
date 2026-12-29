@@ -35,3 +35,24 @@
 .alert ul {
     margin-bottom: 0;
 }
+
+.khung-rong {
+    max-width: 44rem;
+}
+
+.giu-xuong-dong {
+    white-space: pre-line;
+}
+
+.list-group-item.active {
+    background-color: var(--mau-chinh);
+    border-color: var(--mau-chinh);
+}
+
+.phan-trang table {
+    margin: 0;
+}
+
+.phan-trang td {
+    padding: .25rem .5rem;
+}

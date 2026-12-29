@@ -17,6 +17,7 @@ namespace KhoaHocTrucTuyen.Models
     public static class VaiTro
     {
         public const string Admin = "Admin";
+        public const string GiangVien = "GiangVien";
         public const string HocVien = "HocVien";
     }
 }

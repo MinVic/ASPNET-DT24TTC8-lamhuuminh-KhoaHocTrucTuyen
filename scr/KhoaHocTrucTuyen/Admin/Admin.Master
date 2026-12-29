@@ -23,6 +23,11 @@
                 <nav class="col-md-3 col-xl-2 py-4" aria-label="Thực đơn quản trị">
                     <div class="list-group">
                         <a class="list-group-item list-group-item-action" runat="server" href="~/Admin/Default.aspx">Tổng quan</a>
+                        <a class="list-group-item list-group-item-action" runat="server" href="~/Admin/DanhMuc.aspx">Danh mục</a>
+                        <a class="list-group-item list-group-item-action" runat="server" href="~/Admin/KhoaHoc.aspx">Khóa học</a>
+                        <a class="list-group-item list-group-item-action" runat="server" href="~/Admin/NguoiDung.aspx">Người dùng</a>
+                        <a class="list-group-item list-group-item-action" runat="server" href="~/Admin/DangKy.aspx">Lượt đăng ký</a>
+                        <a class="list-group-item list-group-item-action" runat="server" href="~/Admin/ThongKe.aspx">Thống kê</a>
                         <a class="list-group-item list-group-item-action" runat="server" href="~/Default.aspx">Xem trang chủ</a>
                     </div>
                 </nav>

@@ -11,30 +11,17 @@ namespace KhoaHocTrucTuyen
         {
             if (!IsPostBack)
             {
-                DataTable dt = KhoaHocBLL.LayDangMo();
+                DataTable dt = KhoaHocBLL.TimKiem("", null, null);
                 litSoKhoaHoc.Text = dt.Rows.Count == 0
                     ? "Hiện chưa có khóa học nào."
                     : "Có " + dt.Rows.Count + " khóa học dành cho bạn.";
-                rptKhoaHoc.DataSource = dt;
-                rptKhoaHoc.DataBind();
+                dsKhoaHoc.HienThi(dt);
             }
         }
 
-        protected string DuongDanAnh(object anhBia)
+        protected void btnTim_Click(object sender, EventArgs e)
         {
-            string tep = anhBia as string;
-            return ResolveUrl("~/" + (string.IsNullOrEmpty(tep) ? "images/mac-dinh.jpg" : tep));
-        }
-
-        protected string HocPhi(object hocPhi)
-        {
-            decimal soTien = (decimal)hocPhi;
-            return soTien == 0 ? "Miễn phí" : soTien.ToString("N0") + " đ";
-        }
-
-        protected string DanhGia(object diem)
-        {
-            return diem == DBNull.Value ? "Chưa có đánh giá" : ((decimal)diem).ToString("0.0") + "/5 sao";
+            Response.Redirect("~/TimKiem.aspx?tuKhoa=" + Server.UrlEncode(txtTuKhoa.Text.Trim()));
         }
     }
 }

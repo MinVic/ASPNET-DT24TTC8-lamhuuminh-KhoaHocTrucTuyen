@@ -44,6 +44,21 @@ namespace KhoaHocTrucTuyen.Common
             FormsAuthentication.SignOut();
         }
 
+        /// <summary>
+        /// Vé còn hạn nhưng tài khoản đã bị khóa hoặc đổi vai trò thì đăng xuất ngay.
+        /// Hai Master Page gọi hàm này ở đầu mỗi trang.
+        /// </summary>
+        public static void ChanTaiKhoanBiKhoa()
+        {
+            HttpContext ctx = HttpContext.Current;
+            FormsIdentity danhTinh = ctx.User.Identity as FormsIdentity;
+            if (danhTinh != null && !NguoiDungBLL.DangHoatDong(MaND, danhTinh.Ticket.UserData.Split('|')[1]))
+            {
+                DangXuat();
+                ctx.Response.Redirect("~/DangNhap.aspx");
+            }
+        }
+
         /// <summary>Mã người dùng đang đăng nhập.</summary>
         public static int MaND
         {
@@ -66,6 +81,10 @@ namespace KhoaHocTrucTuyen.Common
                     ctx.Session["HoTen"] = nd == null ? ctx.User.Identity.Name : nd.HoTen;
                 }
                 return (string)ctx.Session["HoTen"];
+            }
+            set
+            {
+                HttpContext.Current.Session["HoTen"] = value;
             }
         }
     }

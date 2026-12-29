@@ -20,8 +20,10 @@
                 <div class="collapse navbar-collapse" id="menuChinh">
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/Default.aspx">Trang chủ</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/TimKiem.aspx">Tìm khóa học</a></li>
                         <asp:PlaceHolder ID="phHocVien" runat="server" Visible="false">
                             <li class="nav-item"><a class="nav-link" runat="server" href="~/HocVien/Default.aspx">Khóa học của tôi</a></li>
+                            <li class="nav-item"><a class="nav-link" runat="server" href="~/HocVien/HoSo.aspx">Hồ sơ</a></li>
                         </asp:PlaceHolder>
                         <asp:PlaceHolder ID="phAdmin" runat="server" Visible="false">
                             <li class="nav-item"><a class="nav-link" runat="server" href="~/Admin/Default.aspx">Quản trị</a></li>
