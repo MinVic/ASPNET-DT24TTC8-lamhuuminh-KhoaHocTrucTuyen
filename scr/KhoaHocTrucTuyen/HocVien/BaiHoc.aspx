@@ -78,18 +78,19 @@
                 <video id="webcam" class="khung-webcam" muted playsinline hidden aria-label="Hình từ webcam của bạn"></video>
                 <button type="button" id="nutWebcam" class="btn btn-nhan"
                     data-thu-vien="<%= ResolveUrl("~/Scripts/mediapipe/") %>">Bật nhắc bằng webcam</button>
-                <p class="small mt-2 mb-0">Webcam chỉ bật khi bạn đồng ý. Hình được xử lý ngay trên máy này, không lưu và không gửi đi.</p>
+                <p class="small mt-2 mb-0">Quay đi lâu thì có lời nhắc, rời máy khoảng 20 giây thì video mới dừng. Webcam chỉ bật khi bạn đồng ý. Hình được xử lý ngay trên máy này, không lưu và không gửi đi.</p>
             </asp:Panel>
         </div>
     </asp:Panel>
 
+    <div id="loiNhac" class="loi-nhac" role="status" hidden></div>
     <div id="manToi" class="man-toi" role="alertdialog" aria-labelledby="tieuDeToi" hidden>
         <strong id="tieuDeToi">Video đang chờ bạn</strong>
         <span id="lyDoToi"></span>
         <button type="button" id="nutHocTiep" class="btn btn-nhan">Học tiếp</button>
     </div>
     <asp:PlaceHolder ID="phMaVideo" runat="server" Visible="false">
-        <script src="<%= ResolveUrl("~/Scripts/hoc-tap.js") %>" defer></script>
-        <script src="<%= ResolveUrl("~/Scripts/nhin-man-hinh.js") %>" defer></script>
+        <script src="<%= ResolveUrl("~/Scripts/hoc-tap.js") %>?v=2" defer></script>
+        <script src="<%= ResolveUrl("~/Scripts/nhin-man-hinh.js") %>?v=2" defer></script>
     </asp:PlaceHolder>
 </asp:Content>

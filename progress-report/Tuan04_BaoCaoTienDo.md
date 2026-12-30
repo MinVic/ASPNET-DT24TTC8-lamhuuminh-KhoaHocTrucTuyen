@@ -7,7 +7,7 @@
 ## 1. Công việc đã hoàn thành
 - **Học đúng tiến trình:** bài sau chỉ mở khi đã xem hết video và trả lời đúng ít nhất 2/3 câu hỏi của bài trước. Máy chủ tính thời gian xem và chấm câu trả lời.
 - **Câu hỏi củng cố:** 21 câu cho 7 bài mẫu, có trang quản trị để thêm, sửa, xóa.
-- **Nhắc tập trung:** video dừng và màn hình tối xuống khi chuyển thẻ, hoặc khi rời mắt khỏi màn hình nếu học viên đồng ý bật webcam. Hình từ webcam được xử lý trên máy của học viên, không lưu và không gửi đi.
+- **Nhắc tập trung:** video dừng và màn hình tối xuống khi chuyển thẻ. Nếu học viên đồng ý bật webcam, quay đi khoảng 5 giây thì có lời nhắc, không thấy mặt khoảng 20 giây thì video mới dừng. Hình từ webcam được xử lý trên máy của học viên, không lưu và không gửi đi.
 - **Video:** 7 video mẫu tự làm, phát ngay trong web; máy chủ kiểm tra quyền trước khi phát. Quản trị viên tải được video MP4 lên.
 - **Giao diện:** trang chủ mới, chế độ tối, biểu đồ thống kê, giấy chứng nhận in được.
 - **Cơ sở dữ liệu:** thêm bảng `CauHoi`, `TienDoBaiHoc` và cột `BaiHoc.SoGiayVideo`, tổng cộng 8 bảng.

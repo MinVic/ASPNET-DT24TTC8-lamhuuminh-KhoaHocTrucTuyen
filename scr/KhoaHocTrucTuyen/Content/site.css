@@ -335,6 +335,24 @@ h1, h2, h3, .h3, .h4, .h5, strong {
     gap: 1rem;
 }
 
+.man-toi.cham {
+    animation-duration: 3s;
+}
+
+.loi-nhac {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 1900;
+    max-width: calc(100% - 2rem);
+    padding: .75rem 1.25rem;
+    border-radius: 2rem;
+    background-color: #ffb648;
+    color: #1d1300;
+    font-weight: 600;
+    transform: translateX(-50%);
+}
+
 .man-toi strong {
     font-size: 2rem;
 }

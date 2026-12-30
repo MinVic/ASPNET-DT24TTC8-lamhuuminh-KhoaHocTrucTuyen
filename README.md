@@ -20,7 +20,7 @@ Hệ thống **Website Chia sẻ Khóa học Trực tuyến** được xây dự
   - Tìm kiếm tương đối theo tên khóa học, giảng viên hoặc từ khóa.
   - Xem chi tiết khóa học, danh sách bài học, đăng ký học và gửi đánh giá (1–5 sao).
   - Học đúng tiến trình: xem hết video và trả lời đúng ít nhất 2/3 câu hỏi củng cố thì bài tiếp theo mới mở. Máy chủ tự kiểm tra, sửa trang trên trình duyệt không qua được.
-  - Nhắc tập trung: chuyển sang thẻ khác, hoặc rời mắt khỏi màn hình khi có bật webcam, thì video dừng và màn hình tối xuống.
+  - Nhắc tập trung: chuyển sang thẻ khác thì video dừng và màn hình tối xuống. Nếu bật webcam, quay đi khoảng 5 giây thì có lời nhắc; không thấy mặt khoảng 20 giây thì video mới dừng.
   - Nhận giấy chứng nhận khi qua hết các bài; chọn giao diện sáng hoặc tối.
 - **Phía quản trị (Admin):**
   - Quản lý danh mục, khóa học và bài học (thêm, sửa, xóa); khóa học đã có người đăng ký thì ẩn thay vì xóa.

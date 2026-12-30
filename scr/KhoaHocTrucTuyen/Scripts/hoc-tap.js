@@ -103,8 +103,8 @@
         }
     });
 
-    // Làm tối màn hình. nhin-man-hinh.js cũng dùng hai hàm này.
-    function toi(lyDo) {
+    // Làm tối màn hình. nhin-man-hinh.js cũng dùng hai hàm này; cham = tối dần trong vài giây.
+    function toi(lyDo, cham) {
         if (dangToi || video.paused) {
             return;
         }
@@ -115,6 +115,7 @@
             document.exitFullscreen();
         }
         document.getElementById('lyDoToi').textContent = lyDo;
+        manToi.classList.toggle('cham', !!cham);
         manToi.hidden = false;
         nutHocTiep.focus();
     }
