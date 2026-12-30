@@ -19,14 +19,20 @@ Hệ thống **Website Chia sẻ Khóa học Trực tuyến** được xây dự
   - Duyệt khóa học theo danh mục, trình độ, học phí (miễn phí / trả phí).
   - Tìm kiếm tương đối theo tên khóa học, giảng viên hoặc từ khóa.
   - Xem chi tiết khóa học, danh sách bài học, đăng ký học và gửi đánh giá (1–5 sao).
+  - Học đúng tiến trình: xem hết video và trả lời đúng ít nhất 2/3 câu hỏi củng cố thì bài tiếp theo mới mở. Máy chủ tự kiểm tra, sửa trang trên trình duyệt không qua được.
+  - Nhắc tập trung: chuyển sang thẻ khác, hoặc rời mắt khỏi màn hình khi có bật webcam, thì video dừng và màn hình tối xuống.
+  - Nhận giấy chứng nhận khi qua hết các bài; chọn giao diện sáng hoặc tối.
 - **Phía quản trị (Admin):**
   - Quản lý danh mục, khóa học và bài học (thêm, sửa, xóa); khóa học đã có người đăng ký thì ẩn thay vì xóa.
   - Thêm giảng viên, khóa và mở tài khoản, cập nhật trạng thái lượt đăng ký.
-  - Báo cáo, thống kê: số lượng khóa học theo danh mục, lượt đăng ký theo tháng, top khóa học nổi bật, doanh thu dự kiến.
+  - Tải video MP4 lên cho bài học, soạn câu hỏi củng cố.
+  - Báo cáo, thống kê: số lượng khóa học theo danh mục, lượt đăng ký theo tháng, top khóa học nổi bật, doanh thu dự kiến, số học viên qua từng bài, có biểu đồ.
 
 ## 3. Công nghệ sử dụng
 - **Ngôn ngữ & Framework:** C#, ASP.NET Web Forms (.NET Framework)
 - **Cơ sở dữ liệu:** Microsoft SQL Server
+- **Giao diện:** Bootstrap 5.3, phông Be Vietnam Pro (giấy phép OFL)
+- **Nhận diện khuôn mặt:** MediaPipe Tasks Vision 1.5.0 của Google (giấy phép Apache 2.0), chạy trong trình duyệt, không lưu và không gửi hình ảnh
 - **Công cụ phát triển:** Visual Studio 2022+, SQL Server Management Studio (SSMS)
 - **Quản lý mã nguồn:** Git & GitHub
 
@@ -51,6 +57,7 @@ ASPNET-DT24TTC8-lamhuuminh-KhoaHocTrucTuyen/
 2. Mở SSMS, chạy tệp `setup/KhoaHocTrucTuyen.sql` để tạo cơ sở dữ liệu `KhoaHocTrucTuyenDB` và dữ liệu mẫu. Lưu ý: chạy lại tệp này sẽ xóa dữ liệu cũ và tạo lại từ đầu.
 3. Mở `scr/KhoaHocTrucTuyen.sln` bằng Visual Studio. Nếu máy chủ SQL Server không phải `.\SQLEXPRESS`, sửa `Data Source` của chuỗi kết nối `KhoaHocTrucTuyenDB` trong `Web.config`.
 4. Nhấn `F5` để biên dịch và chạy ứng dụng.
+5. Nếu đã cài bản trước, phải chạy lại tệp SQL ở bước 2 vì cơ sở dữ liệu có thêm hai bảng `CauHoi` và `TienDoBaiHoc`.
 
 ### Tài khoản dùng thử
 Mật khẩu của các tài khoản mẫu đều là `123456` (trong cơ sở dữ liệu chỉ lưu chuỗi băm).
@@ -70,4 +77,5 @@ Tài khoản `gv_an`, `gv_binh` là giảng viên gắn với khóa học, khôn
 | `DAL/` | Lớp truy cập dữ liệu, `DbHelper` và các câu lệnh SQL có tham số |
 | `Models/`, `Common/` | Lớp dữ liệu, xử lý vé đăng nhập và các hàm dùng chung |
 | `Controls/` | Danh sách khóa học dạng thẻ, dùng ở trang chủ và trang tìm kiếm |
-| `Content/`, `Scripts/`, `images/` | Bootstrap 5.3, CSS và ảnh bìa khóa học |
+| `Content/`, `Scripts/`, `images/` | Bootstrap 5.3, CSS, phông chữ, mã theo dõi việc học, thư viện MediaPipe và ảnh bìa khóa học |
+| `App_Data/videos/` | Video bài học, chỉ phát qua `XemVideo.ashx` sau khi kiểm tra quyền |

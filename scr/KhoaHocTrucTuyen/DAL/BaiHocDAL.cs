@@ -9,16 +9,28 @@ namespace KhoaHocTrucTuyen.DAL
         public static DataTable LayTheoKhoaHoc(int maKH)
         {
             return DbHelper.LayBang(
-                @"SELECT MaBH, MaKH, TieuDe, ThuTu, LinkVideo, NoiDung, ThoiLuongPhut, MienPhiXemThu
-                  FROM dbo.BaiHoc WHERE MaKH = @maKH ORDER BY ThuTu",
+                @"SELECT MaBH, MaKH, TieuDe, ThuTu, LinkVideo, SoGiayVideo, NoiDung, ThoiLuongPhut, MienPhiXemThu,
+                         (SELECT COUNT(*) FROM dbo.CauHoi ch WHERE ch.MaBH = bh.MaBH) AS SoCauHoi
+                  FROM dbo.BaiHoc bh WHERE MaKH = @maKH ORDER BY ThuTu",
                 DbHelper.SoThamSo("@maKH", maKH));
+        }
+
+        /// <summary>Một bài học kèm tên khóa học, hoặc null nếu không có.</summary>
+        public static DataRow LayTheoMa(int maBH)
+        {
+            DataTable dt = DbHelper.LayBang(
+                @"SELECT bh.MaBH, bh.MaKH, bh.TieuDe, bh.LinkVideo, bh.SoGiayVideo, bh.MienPhiXemThu, kh.TenKH
+                  FROM dbo.BaiHoc bh JOIN dbo.KhoaHoc kh ON bh.MaKH = kh.MaKH
+                  WHERE bh.MaBH = @maBH",
+                DbHelper.SoThamSo("@maBH", maBH));
+            return dt.Rows.Count == 0 ? null : dt.Rows[0];
         }
 
         public static KetQuaGhi Them(BaiHoc bh)
         {
             return DbHelper.GhiDuLieu(
-                @"INSERT INTO dbo.BaiHoc (MaKH, TieuDe, ThuTu, LinkVideo, NoiDung, ThoiLuongPhut, MienPhiXemThu)
-                  VALUES (@maKH, @tieuDe, @thuTu, @linkVideo, @noiDung, @thoiLuongPhut, @mienPhiXemThu)",
+                @"INSERT INTO dbo.BaiHoc (MaKH, TieuDe, ThuTu, LinkVideo, SoGiayVideo, NoiDung, ThoiLuongPhut, MienPhiXemThu)
+                  VALUES (@maKH, @tieuDe, @thuTu, @linkVideo, @soGiayVideo, @noiDung, @thoiLuongPhut, @mienPhiXemThu)",
                 TaoThamSo(bh));
         }
 
@@ -26,7 +38,7 @@ namespace KhoaHocTrucTuyen.DAL
         {
             return DbHelper.GhiDuLieu(
                 @"UPDATE dbo.BaiHoc
-                  SET TieuDe = @tieuDe, ThuTu = @thuTu, LinkVideo = @linkVideo, NoiDung = @noiDung,
+                  SET TieuDe = @tieuDe, ThuTu = @thuTu, LinkVideo = @linkVideo, SoGiayVideo = @soGiayVideo, NoiDung = @noiDung,
                       ThoiLuongPhut = @thoiLuongPhut, MienPhiXemThu = @mienPhiXemThu
                   WHERE MaBH = @maBH AND MaKH = @maKH",
                 TaoThamSo(bh));
@@ -46,6 +58,7 @@ namespace KhoaHocTrucTuyen.DAL
                 DbHelper.ChuoiThamSo("@tieuDe", 200, bh.TieuDe),
                 DbHelper.SoThamSo("@thuTu", bh.ThuTu),
                 DbHelper.ChuoiThamSo("@linkVideo", 300, bh.LinkVideo),
+                DbHelper.SoThamSo("@soGiayVideo", bh.SoGiayVideo),
                 DbHelper.ChuoiThamSo("@noiDung", -1, bh.NoiDung),   // -1 là NVARCHAR(MAX)
                 DbHelper.SoThamSo("@thoiLuongPhut", bh.ThoiLuongPhut),
                 DbHelper.ThamSo("@mienPhiXemThu", SqlDbType.Bit, bh.MienPhiXemThu)

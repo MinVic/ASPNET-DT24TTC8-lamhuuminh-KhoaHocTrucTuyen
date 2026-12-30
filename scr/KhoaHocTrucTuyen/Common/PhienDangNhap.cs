@@ -51,12 +51,18 @@ namespace KhoaHocTrucTuyen.Common
         public static void ChanTaiKhoanBiKhoa()
         {
             HttpContext ctx = HttpContext.Current;
-            FormsIdentity danhTinh = ctx.User.Identity as FormsIdentity;
-            if (danhTinh != null && !NguoiDungBLL.DangHoatDong(MaND, danhTinh.Ticket.UserData.Split('|')[1]))
+            if (ctx.User.Identity is FormsIdentity && !ConHieuLuc())
             {
                 DangXuat();
                 ctx.Response.Redirect("~/DangNhap.aspx");
             }
+        }
+
+        /// <summary>Đã đăng nhập, tài khoản chưa bị khóa và chưa đổi vai trò.</summary>
+        public static bool ConHieuLuc()
+        {
+            FormsIdentity danhTinh = HttpContext.Current.User.Identity as FormsIdentity;
+            return danhTinh != null && NguoiDungBLL.DangHoatDong(MaND, danhTinh.Ticket.UserData.Split('|')[1]);
         }
 
         /// <summary>Mã người dùng đang đăng nhập.</summary>

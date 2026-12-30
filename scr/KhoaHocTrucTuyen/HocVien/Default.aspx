@@ -12,10 +12,19 @@
                 <asp:BoundField DataField="NgayDangKy" HeaderText="Ngày đăng ký" DataFormatString="{0:dd/MM/yyyy}" />
                 <asp:BoundField DataField="HocPhiLucDK" HeaderText="Học phí (đ)" DataFormatString="{0:N0}" ItemStyle-CssClass="text-end" HeaderStyle-CssClass="text-end" />
                 <asp:BoundField DataField="TrangThai" HeaderText="Trạng thái" />
+                <asp:TemplateField HeaderText="Tiến độ">
+                    <ItemTemplate>
+                        <%# Eval("SoBaiQua") %>/<%# Eval("SoBai") %> bài
+                        <div class="thanh-tien-do nho"><div style="width: <%# PhanTram(Eval("SoBaiQua"), Eval("SoBai")) %>%"></div></div>
+                    </ItemTemplate>
+                </asp:TemplateField>
                 <asp:TemplateField HeaderText="Thao tác">
                     <ItemTemplate>
                         <asp:HyperLink runat="server" CssClass="btn btn-primary btn-sm" Text="Vào học"
                             NavigateUrl='<%# "~/HocVien/BaiHoc.aspx?khoaHoc=" + Eval("MaKH") %>' Visible='<%# !LaDaHuy(Eval("TrangThai")) %>' />
+                        <asp:HyperLink runat="server" CssClass="btn btn-nhan btn-sm" Text="Giấy chứng nhận"
+                            NavigateUrl='<%# "~/HocVien/ChungNhan.aspx?khoaHoc=" + Eval("MaKH") %>'
+                            Visible='<%# !LaDaHuy(Eval("TrangThai")) && PhanTram(Eval("SoBaiQua"), Eval("SoBai")) == 100 %>' />
                         <asp:LinkButton runat="server" CssClass="btn btn-outline-danger btn-sm" Text="Hủy" CommandName="Huy"
                             CommandArgument='<%# Eval("MaKH") %>' Visible='<%# LaDangHoc(Eval("TrangThai")) %>'
                             OnClientClick="return confirm('Hủy khóa học này?');" />

@@ -50,6 +50,13 @@
     <Compile Include="Admin\BaiHoc.aspx.designer.cs">
       <DependentUpon>BaiHoc.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Admin\CauHoi.aspx.cs">
+      <DependentUpon>CauHoi.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\CauHoi.aspx.designer.cs">
+      <DependentUpon>CauHoi.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Admin\DangKy.aspx.cs">
       <DependentUpon>DangKy.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -100,6 +107,7 @@
       <DependentUpon>ThongKe.aspx</DependentUpon>
     </Compile>
     <Compile Include="BLL\BaiHocBLL.cs" />
+    <Compile Include="BLL\CauHoiBLL.cs" />
     <Compile Include="BLL\DangKyBLL.cs" />
     <Compile Include="BLL\DanhGiaBLL.cs" />
     <Compile Include="BLL\DanhMucBLL.cs" />
@@ -107,6 +115,7 @@
     <Compile Include="BLL\MatKhau.cs" />
     <Compile Include="BLL\NguoiDungBLL.cs" />
     <Compile Include="BLL\ThongKeBLL.cs" />
+    <Compile Include="BLL\TienDoBLL.cs" />
     <Compile Include="BLL\TuKhoa.cs" />
     <Compile Include="ChiTiet.aspx.cs">
       <DependentUpon>ChiTiet.aspx</DependentUpon>
@@ -117,6 +126,7 @@
     </Compile>
     <Compile Include="Common\DinhDang.cs" />
     <Compile Include="Common\PhienDangNhap.cs" />
+    <Compile Include="Common\ThuMucVideo.cs" />
     <Compile Include="Common\TrangHelper.cs" />
     <Compile Include="Controls\DanhSachKhoaHoc.ascx.cs">
       <DependentUpon>DanhSachKhoaHoc.ascx</DependentUpon>
@@ -126,6 +136,7 @@
       <DependentUpon>DanhSachKhoaHoc.ascx</DependentUpon>
     </Compile>
     <Compile Include="DAL\BaiHocDAL.cs" />
+    <Compile Include="DAL\CauHoiDAL.cs" />
     <Compile Include="DAL\DangKyDAL.cs" />
     <Compile Include="DAL\DanhGiaDAL.cs" />
     <Compile Include="DAL\DanhMucDAL.cs" />
@@ -133,6 +144,7 @@
     <Compile Include="DAL\KhoaHocDAL.cs" />
     <Compile Include="DAL\NguoiDungDAL.cs" />
     <Compile Include="DAL\ThongKeDAL.cs" />
+    <Compile Include="DAL\TienDoDAL.cs" />
     <Compile Include="DangKy.aspx.cs">
       <DependentUpon>DangKy.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -164,12 +176,22 @@
     <Compile Include="HocVien\BaiHoc.aspx.designer.cs">
       <DependentUpon>BaiHoc.aspx</DependentUpon>
     </Compile>
+    <Compile Include="HocVien\ChungNhan.aspx.cs">
+      <DependentUpon>ChungNhan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HocVien\ChungNhan.aspx.designer.cs">
+      <DependentUpon>ChungNhan.aspx</DependentUpon>
+    </Compile>
     <Compile Include="HocVien\Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="HocVien\Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="HocVien\GhiTienDo.ashx.cs">
+      <DependentUpon>GhiTienDo.ashx</DependentUpon>
     </Compile>
     <Compile Include="HocVien\HoSo.aspx.cs">
       <DependentUpon>HoSo.aspx</DependentUpon>
@@ -179,6 +201,7 @@
       <DependentUpon>HoSo.aspx</DependentUpon>
     </Compile>
     <Compile Include="Models\BaiHoc.cs" />
+    <Compile Include="Models\CauHoi.cs" />
     <Compile Include="Models\DanhMuc.cs" />
     <Compile Include="Models\KhoaHoc.cs" />
     <Compile Include="Models\NguoiDung.cs" />
@@ -198,10 +221,14 @@
     <Compile Include="TimKiem.aspx.designer.cs">
       <DependentUpon>TimKiem.aspx</DependentUpon>
     </Compile>
+    <Compile Include="XemVideo.ashx.cs">
+      <DependentUpon>XemVideo.ashx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Admin\Admin.Master" />
     <Content Include="Admin\BaiHoc.aspx" />
+    <Content Include="Admin\CauHoi.aspx" />
     <Content Include="Admin\DangKy.aspx" />
     <Content Include="Admin\DanhMuc.aspx" />
     <Content Include="Admin\Default.aspx" />
@@ -210,8 +237,20 @@
     <Content Include="Admin\NguoiDung.aspx" />
     <Content Include="Admin\ThongKe.aspx" />
     <Content Include="Admin\Web.config" />
+    <Content Include="App_Data\videos\ai-bai1.mp4" />
+    <Content Include="App_Data\videos\aspnet-bai1.mp4" />
+    <Content Include="App_Data\videos\aspnet-bai2.mp4" />
+    <Content Include="App_Data\videos\aspnet-bai3.mp4" />
+    <Content Include="App_Data\videos\sqlserver-bai1.mp4" />
+    <Content Include="App_Data\videos\sqlserver-bai2.mp4" />
+    <Content Include="App_Data\videos\uiux-bai1.mp4" />
     <Content Include="ChiTiet.aspx" />
     <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\fonts\OFL.txt" />
+    <Content Include="Content\fonts\be-vietnam-pro-latin-400-normal.woff2" />
+    <Content Include="Content\fonts\be-vietnam-pro-latin-600-normal.woff2" />
+    <Content Include="Content\fonts\be-vietnam-pro-vietnamese-400-normal.woff2" />
+    <Content Include="Content\fonts\be-vietnam-pro-vietnamese-600-normal.woff2" />
     <Content Include="Content\site.css" />
     <Content Include="Controls\DanhSachKhoaHoc.ascx" />
     <Content Include="DangKy.aspx" />
@@ -219,13 +258,25 @@
     <Content Include="Default.aspx" />
     <Content Include="Global.asax" />
     <Content Include="HocVien\BaiHoc.aspx" />
+    <Content Include="HocVien\ChungNhan.aspx" />
     <Content Include="HocVien\Default.aspx" />
+    <Content Include="HocVien\GhiTienDo.ashx" />
     <Content Include="HocVien\HoSo.aspx" />
     <Content Include="HocVien\Web.config" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\giao-dien.js" />
+    <Content Include="Scripts\hoc-tap.js" />
+    <Content Include="Scripts\mediapipe\LICENSE.txt" />
+    <Content Include="Scripts\mediapipe\NOTICE.txt" />
+    <Content Include="Scripts\mediapipe\face_landmarker.task" />
+    <Content Include="Scripts\mediapipe\vision_bundle.js" />
+    <Content Include="Scripts\mediapipe\wasm\vision_wasm_internal.js" />
+    <Content Include="Scripts\mediapipe\wasm\vision_wasm_internal.wasm" />
+    <Content Include="Scripts\nhin-man-hinh.js" />
     <Content Include="Site.Master" />
     <Content Include="TimKiem.aspx" />
     <Content Include="Web.config" />
+    <Content Include="XemVideo.ashx" />
     <Content Include="images\ai-office.jpg" />
     <Content Include="images\aspnet.jpg" />
     <Content Include="images\mac-dinh.jpg" />

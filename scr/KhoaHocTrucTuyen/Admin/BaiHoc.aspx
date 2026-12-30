@@ -12,8 +12,12 @@
                 <asp:BoundField DataField="TieuDe" HeaderText="Tiêu đề" />
                 <asp:BoundField DataField="ThoiLuongPhut" HeaderText="Phút" />
                 <asp:TemplateField HeaderText="Xem thử"><ItemTemplate><%#: (bool)Eval("MienPhiXemThu") ? "Có" : "Không" %></ItemTemplate></asp:TemplateField>
-                <asp:TemplateField HeaderText="Thao tác">
+                <asp:TemplateField HeaderText="Video"><ItemTemplate><%#: TenVideo(Container.DataItem) %></ItemTemplate></asp:TemplateField>
+                <asp:BoundField DataField="SoCauHoi" HeaderText="Câu hỏi" />
+                <asp:TemplateField HeaderText="Thao tác" ItemStyle-CssClass="text-nowrap">
                     <ItemTemplate>
+                        <asp:HyperLink runat="server" CssClass="btn btn-outline-secondary btn-sm" Text="Câu hỏi"
+                            NavigateUrl='<%# "~/Admin/CauHoi.aspx?bai=" + Eval("MaBH") %>' />
                         <asp:LinkButton runat="server" CssClass="btn btn-outline-secondary btn-sm" CausesValidation="false" CommandName="ChonSua"
                             CommandArgument='<%# Eval("MaBH") %>' Text="Sửa" />
                         <asp:LinkButton runat="server" CssClass="btn btn-outline-danger btn-sm" CausesValidation="false" CommandName="Xoa"
@@ -49,7 +53,12 @@
                     ValidationGroup="BaiHoc" Type="Integer" MinimumValue="1" MaximumValue="9999" ErrorMessage="Thời lượng là số nguyên từ 1." />
             </div>
             <div class="mb-3">
-                <asp:Label runat="server" AssociatedControlID="txtLinkVideo" CssClass="form-label">Liên kết video (không bắt buộc)</asp:Label>
+                <asp:Label runat="server" AssociatedControlID="fuVideo" CssClass="form-label">Video MP4, tối đa 100 MB (không bắt buộc)</asp:Label>
+                <asp:FileUpload ID="fuVideo" runat="server" CssClass="form-control" accept="video/mp4" />
+                <div class="form-text"><asp:Literal ID="litVideoCu" runat="server" /></div>
+            </div>
+            <div class="mb-3">
+                <asp:Label runat="server" AssociatedControlID="txtLinkVideo" CssClass="form-label">Hoặc liên kết video ở trang khác (không kiểm tra được đã xem hay chưa)</asp:Label>
                 <asp:TextBox ID="txtLinkVideo" runat="server" CssClass="form-control" MaxLength="300" placeholder="https://" />
             </div>
             <div class="mb-3">

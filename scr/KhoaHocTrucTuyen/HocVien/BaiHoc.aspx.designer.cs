@@ -15,6 +15,36 @@ namespace KhoaHocTrucTuyen.HocVien
     {
 
         /// <summary>
+        /// pnlTienDo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlTienDo;
+
+
+        /// <summary>
+        /// litTenKH control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litTenKH;
+
+
+        /// <summary>
+        /// litTienDo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litTienDo;
+
+
+        /// <summary>
         /// pnlChuaDangKy control.
         /// </summary>
         /// <remarks>
@@ -35,23 +65,23 @@ namespace KhoaHocTrucTuyen.HocVien
 
 
         /// <summary>
-        /// litTenKH control.
+        /// lblThongBao control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litTenKH;
+        protected global::System.Web.UI.WebControls.Label lblThongBao;
 
 
         /// <summary>
-        /// rptBaiHoc control.
+        /// pnlVideo control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Repeater rptBaiHoc;
+        protected global::System.Web.UI.WebControls.Panel pnlVideo;
 
 
         /// <summary>
@@ -92,5 +122,105 @@ namespace KhoaHocTrucTuyen.HocVien
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litNoiDung;
+
+
+        /// <summary>
+        /// pnlCauHoi control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlCauHoi;
+
+
+        /// <summary>
+        /// litTenCauHoi control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litTenCauHoi;
+
+
+        /// <summary>
+        /// litHuongDan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litHuongDan;
+
+
+        /// <summary>
+        /// rptCauHoi control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptCauHoi;
+
+
+        /// <summary>
+        /// btnNop control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnNop;
+
+
+        /// <summary>
+        /// lnkBaiSau control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkBaiSau;
+
+
+        /// <summary>
+        /// rptBaiHoc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptBaiHoc;
+
+
+        /// <summary>
+        /// lnkChungNhan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkChungNhan;
+
+
+        /// <summary>
+        /// pnlTapTrung control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlTapTrung;
+
+
+        /// <summary>
+        /// phMaVideo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.PlaceHolder phMaVideo;
     }
 }
