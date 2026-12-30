@@ -95,6 +95,26 @@ namespace KhoaHocTrucTuyen.Admin
 
 
         /// <summary>
+        /// fuVideo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.FileUpload fuVideo;
+
+
+        /// <summary>
+        /// litVideoCu control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litVideoCu;
+
+
+        /// <summary>
         /// txtLinkVideo control.
         /// </summary>
         /// <remarks>

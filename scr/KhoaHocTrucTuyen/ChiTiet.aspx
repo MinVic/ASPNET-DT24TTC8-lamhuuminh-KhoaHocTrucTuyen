@@ -28,8 +28,11 @@
                                 <details class="mt-2">
                                     <summary>Xem thử miễn phí</summary>
                                     <p class="giu-xuong-dong mt-2 mb-2"><%#: Eval("NoiDung") %></p>
+                                    <asp:PlaceHolder runat="server" Visible='<%# Eval("SoGiayVideo") != DBNull.Value %>'>
+                                        <video class="khung-video" controls playsinline preload="none" src="<%# ResolveUrl("~/XemVideo.ashx?bai=" + Eval("MaBH")) %>"></video>
+                                    </asp:PlaceHolder>
                                     <asp:HyperLink runat="server" Target="_blank" rel="noopener" Text="Mở video"
-                                        NavigateUrl='<%# Eval("LinkVideo") %>' Visible='<%# Eval("LinkVideo").ToString() != "" %>' />
+                                        NavigateUrl='<%# Eval("LinkVideo") %>' Visible='<%# Eval("SoGiayVideo") == DBNull.Value && Eval("LinkVideo").ToString() != "" %>' />
                                 </details>
                             </asp:PlaceHolder>
                         </li>

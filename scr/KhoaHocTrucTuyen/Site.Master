@@ -7,6 +7,7 @@
     <title></title>
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
     <link href="~/Content/site.css" rel="stylesheet" />
+    <asp:PlaceHolder runat="server"><script src="<%= ResolveUrl("~/Scripts/giao-dien.js") %>"></script></asp:PlaceHolder>
 </head>
 <body class="d-flex flex-column min-vh-100">
     <form id="form1" runat="server" class="d-flex flex-column flex-grow-1">
@@ -29,6 +30,7 @@
                             <li class="nav-item"><a class="nav-link" runat="server" href="~/Admin/Default.aspx">Quản trị</a></li>
                         </asp:PlaceHolder>
                     </ul>
+                    <button type="button" id="nutCheDo" class="btn btn-outline-light btn-sm me-md-3">Chế độ tối</button>
                     <asp:PlaceHolder ID="phKhach" runat="server">
                         <div class="d-flex gap-2 py-2 py-md-0">
                             <a class="btn btn-outline-light btn-sm" runat="server" href="~/DangNhap.aspx">Đăng nhập</a>
@@ -45,9 +47,11 @@
                 </div>
             </div>
         </nav>
+        <asp:ContentPlaceHolder ID="DauTrang" runat="server" />
         <main class="container py-4 flex-grow-1">
             <asp:ContentPlaceHolder ID="NoiDung" runat="server" />
         </main>
+        <asp:ContentPlaceHolder ID="CuoiTrang" runat="server" />
         <footer class="border-top py-3 text-secondary small">
             <div class="container">Đồ án Chuyên đề ASP.NET, Trường Đại học Trà Vinh. Lâm Hữu Minh, lớp DT24TTC8.</div>
         </footer>

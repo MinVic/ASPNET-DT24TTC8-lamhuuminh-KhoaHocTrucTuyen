@@ -17,6 +17,12 @@ namespace KhoaHocTrucTuyen.Common
             return diem == DBNull.Value ? "Chưa có đánh giá" : ((decimal)diem).ToString("0.0") + "/5 sao";
         }
 
+        /// <summary>Đổi số giây thành phút:giây, ví dụ 48 thành 0:48.</summary>
+        public static string PhutGiay(int soGiay)
+        {
+            return soGiay / 60 + ":" + (soGiay % 60).ToString("00");
+        }
+
         public static string AnhBia(object anhBia)
         {
             string tep = anhBia as string;

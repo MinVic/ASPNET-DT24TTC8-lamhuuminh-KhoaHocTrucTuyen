@@ -37,6 +37,11 @@ namespace KhoaHocTrucTuyen.HocVien
             return (string)trangThai == TrangThaiDangKy.DaHuy;
         }
 
+        protected int PhanTram(object soBaiQua, object soBai)
+        {
+            return (int)soBai == 0 ? 0 : (int)soBaiQua * 100 / (int)soBai;
+        }
+
         private void HienThi()
         {
             gvKhoaHoc.DataSource = DangKyBLL.LayTheoHocVien(PhienDangNhap.MaND);

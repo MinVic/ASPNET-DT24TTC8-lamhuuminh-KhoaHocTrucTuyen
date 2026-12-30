@@ -5,6 +5,11 @@ namespace KhoaHocTrucTuyen.BLL
 {
     public static class DanhGiaBLL
     {
+        public static DataTable LayMoiNhat(int soDong)
+        {
+            return DanhGiaDAL.LayMoiNhat(soDong);
+        }
+
         public static DataTable LayTheoKhoaHoc(int maKH)
         {
             return DanhGiaDAL.LayTheoKhoaHoc(maKH);

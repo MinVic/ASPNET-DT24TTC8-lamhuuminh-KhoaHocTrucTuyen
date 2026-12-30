@@ -16,6 +16,20 @@ namespace KhoaHocTrucTuyen.DAL
                 DbHelper.SoThamSo("@maKH", maKH));
         }
 
+        /// <summary>Các nhận xét mới nhất của những khóa học đang mở, cho trang chủ.</summary>
+        public static DataTable LayMoiNhat(int soDong)
+        {
+            return DbHelper.LayBang(
+                @"SELECT TOP (@soDong) nd.HoTen, kh.TenKH, dg.SoSao, dg.NhanXet
+                  FROM dbo.DanhGia dg
+                  JOIN dbo.NguoiDung nd ON dg.MaND = nd.MaND
+                  JOIN dbo.KhoaHoc kh   ON dg.MaKH = kh.MaKH
+                  JOIN dbo.DanhMuc dm   ON kh.MaDM = dm.MaDM
+                  WHERE dg.NhanXet <> N'' AND kh.TrangThai = 1 AND dm.TrangThai = 1
+                  ORDER BY dg.NgayDanhGia DESC, dg.MaDG DESC",
+                DbHelper.SoThamSo("@soDong", soDong));
+        }
+
         /// <summary>Cập nhật đánh giá cũ của học viên. Trả về số dòng thay đổi.</summary>
         public static int Sua(int maND, int maKH, int soSao, string nhanXet)
         {

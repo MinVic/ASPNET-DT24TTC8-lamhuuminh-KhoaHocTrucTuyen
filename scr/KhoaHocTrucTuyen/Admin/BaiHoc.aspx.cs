@@ -19,6 +19,19 @@ namespace KhoaHocTrucTuyen.Admin
             set { ViewState["MaDangSua"] = value; }
         }
 
+        // Tên tệp và độ dài video của bài đang sửa; null nếu bài không có video trong hệ thống.
+        private string TepVideoCu
+        {
+            get { return (string)ViewState["TepVideoCu"]; }
+            set { ViewState["TepVideoCu"] = value; }
+        }
+
+        private int? SoGiayCu
+        {
+            get { return (int?)ViewState["SoGiayCu"]; }
+            set { ViewState["SoGiayCu"] = value; }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             maKH = TrangHelper.SoTrenDiaChi("khoaHoc") ?? 0;
@@ -62,6 +75,26 @@ namespace KhoaHocTrucTuyen.Admin
                 return;
             }
 
+            // Thứ tự ưu tiên: tệp mới tải lên, liên kết vừa nhập, tệp đang có.
+            string linkVideo = txtLinkVideo.Text;
+            int? soGiay = null;
+            if (fuVideo.HasFile)
+            {
+                int doDai;
+                string loiVideo = ThuMucVideo.Luu(fuVideo.PostedFile, out linkVideo, out doDai);
+                if (loiVideo != null)
+                {
+                    TrangHelper.ThongBao(lblThongBao, loiVideo, null);
+                    return;
+                }
+                soGiay = doDai;
+            }
+            else if (linkVideo.Trim() == "" && TepVideoCu != null)
+            {
+                linkVideo = TepVideoCu;
+                soGiay = SoGiayCu;
+            }
+
             string loi = BaiHocBLL.Luu(new BaiHoc
             {
                 MaBH = MaDangSua,
@@ -69,7 +102,8 @@ namespace KhoaHocTrucTuyen.Admin
                 TieuDe = txtTieuDe.Text,
                 ThuTu = int.Parse(txtThuTu.Text),
                 ThoiLuongPhut = int.Parse(txtThoiLuong.Text),
-                LinkVideo = txtLinkVideo.Text,
+                LinkVideo = linkVideo,
+                SoGiayVideo = soGiay,
                 NoiDung = txtNoiDung.Text.Trim(),
                 MienPhiXemThu = chkXemThu.Checked
             });
@@ -98,7 +132,9 @@ namespace KhoaHocTrucTuyen.Admin
             txtTieuDe.Text = bai["TieuDe"].ToString();
             txtThuTu.Text = bai["ThuTu"].ToString();
             txtThoiLuong.Text = bai["ThoiLuongPhut"].ToString();
-            txtLinkVideo.Text = bai["LinkVideo"].ToString();
+            SoGiayCu = bai["SoGiayVideo"] as int?;
+            TepVideoCu = SoGiayCu == null ? null : (string)bai["LinkVideo"];
+            txtLinkVideo.Text = SoGiayCu == null ? bai["LinkVideo"].ToString() : "";
             txtNoiDung.Text = bai["NoiDung"].ToString();
             chkXemThu.Checked = (bool)bai["MienPhiXemThu"];
             DatTenBieuMau();
@@ -111,6 +147,8 @@ namespace KhoaHocTrucTuyen.Admin
             int cuoi = dt.Rows.Count == 0 ? 0 : (int)dt.Rows[dt.Rows.Count - 1]["ThuTu"];
 
             MaDangSua = 0;
+            TepVideoCu = null;
+            SoGiayCu = null;
             txtTieuDe.Text = txtLinkVideo.Text = txtNoiDung.Text = "";
             txtThuTu.Text = (cuoi + 1).ToString();
             txtThoiLuong.Text = "10";
@@ -123,6 +161,14 @@ namespace KhoaHocTrucTuyen.Admin
             litBieuMau.Text = MaDangSua == 0 ? "Thêm bài học" : "Sửa bài học";
             btnLuu.Text = MaDangSua == 0 ? "Thêm" : "Lưu";
             btnBoQua.Visible = MaDangSua != 0;
+            litVideoCu.Text = TepVideoCu == null ? "" : "Bài đang có video dài " + DinhDang.PhutGiay(SoGiayCu.Value) + ". Để trống nếu giữ nguyên.";
+        }
+
+        protected string TenVideo(object dong)
+        {
+            DataRowView bai = (DataRowView)dong;
+            return bai["SoGiayVideo"] != DBNull.Value ? DinhDang.PhutGiay((int)bai["SoGiayVideo"])
+                : bai["LinkVideo"].ToString() != "" ? "Trang khác" : "Không";
         }
     }
 }

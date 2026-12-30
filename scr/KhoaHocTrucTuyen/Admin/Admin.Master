@@ -7,12 +7,14 @@
     <title></title>
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
     <link href="~/Content/site.css" rel="stylesheet" />
+    <asp:PlaceHolder runat="server"><script src="<%= ResolveUrl("~/Scripts/giao-dien.js") %>"></script></asp:PlaceHolder>
 </head>
 <body>
     <form id="form1" runat="server">
         <header class="thanh-chinh text-white">
             <div class="container-fluid d-flex flex-wrap align-items-center gap-3 py-2 px-4">
                 <span class="fw-semibold me-auto">Quản trị khóa học</span>
+                <button type="button" id="nutCheDo" class="btn btn-outline-light btn-sm">Chế độ tối</button>
                 <asp:Literal ID="litHoTen" runat="server" Mode="Encode" />
                 <asp:LinkButton ID="btnDangXuat" runat="server" CssClass="btn btn-outline-light btn-sm"
                     CausesValidation="false" OnClick="btnDangXuat_Click">Đăng xuất</asp:LinkButton>

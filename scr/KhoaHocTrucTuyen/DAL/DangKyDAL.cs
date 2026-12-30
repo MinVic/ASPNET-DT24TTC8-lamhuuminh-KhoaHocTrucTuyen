@@ -8,7 +8,10 @@ namespace KhoaHocTrucTuyen.DAL
         public static DataTable LayTheoHocVien(int maND)
         {
             return DbHelper.LayBang(
-                @"SELECT dk.MaKH, kh.TenKH, gv.HoTen AS GiangVien, dk.NgayDangKy, dk.HocPhiLucDK, dk.TrangThai
+                @"SELECT dk.MaKH, kh.TenKH, gv.HoTen AS GiangVien, dk.NgayDangKy, dk.HocPhiLucDK, dk.TrangThai,
+                         (SELECT COUNT(*) FROM dbo.BaiHoc bh WHERE bh.MaKH = dk.MaKH) AS SoBai,
+                         (SELECT COUNT(*) FROM dbo.TienDoBaiHoc td JOIN dbo.BaiHoc bh ON td.MaBH = bh.MaBH
+                          WHERE bh.MaKH = dk.MaKH AND td.MaND = dk.MaND AND td.NgayQua IS NOT NULL) AS SoBaiQua
                   FROM dbo.DangKyKhoaHoc dk
                   JOIN dbo.KhoaHoc kh   ON dk.MaKH = kh.MaKH
                   JOIN dbo.NguoiDung gv ON kh.MaGiangVien = gv.MaND
@@ -81,6 +84,16 @@ namespace KhoaHocTrucTuyen.DAL
         {
             return DbHelper.ThucThi(
                 @"UPDATE dbo.DangKyKhoaHoc SET TrangThai = N'Đã hủy'
+                  WHERE MaND = @maND AND MaKH = @maKH AND TrangThai = N'Đang học'",
+                DbHelper.SoThamSo("@maND", maND),
+                DbHelper.SoThamSo("@maKH", maKH));
+        }
+
+        /// <summary>Chuyển lượt đang học thành hoàn thành khi học viên đã qua hết các bài.</summary>
+        public static void HoanThanh(int maND, int maKH)
+        {
+            DbHelper.ThucThi(
+                @"UPDATE dbo.DangKyKhoaHoc SET TrangThai = N'Hoàn thành'
                   WHERE MaND = @maND AND MaKH = @maKH AND TrangThai = N'Đang học'",
                 DbHelper.SoThamSo("@maND", maND),
                 DbHelper.SoThamSo("@maKH", maKH));

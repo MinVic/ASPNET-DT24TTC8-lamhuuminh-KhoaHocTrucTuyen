@@ -45,6 +45,76 @@ namespace KhoaHocTrucTuyen
 
 
         /// <summary>
+        /// litDemKhoaHoc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litDemKhoaHoc;
+
+
+        /// <summary>
+        /// litDemHocVien control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litDemHocVien;
+
+
+        /// <summary>
+        /// litDemDangKy control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litDemDangKy;
+
+
+        /// <summary>
+        /// pnlHocTiep control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlHocTiep;
+
+
+        /// <summary>
+        /// litHocTiep control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litHocTiep;
+
+
+        /// <summary>
+        /// litTienDo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litTienDo;
+
+
+        /// <summary>
+        /// lnkHocTiep control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkHocTiep;
+
+
+        /// <summary>
         /// litSoKhoaHoc control.
         /// </summary>
         /// <remarks>
@@ -55,6 +125,16 @@ namespace KhoaHocTrucTuyen
 
 
         /// <summary>
+        /// rptDanhMuc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptDanhMuc;
+
+
+        /// <summary>
         /// dsKhoaHoc control.
         /// </summary>
         /// <remarks>
@@ -62,5 +142,25 @@ namespace KhoaHocTrucTuyen
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::KhoaHocTrucTuyen.Controls.DanhSachKhoaHoc dsKhoaHoc;
+
+
+        /// <summary>
+        /// pnlNhanXet control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlNhanXet;
+
+
+        /// <summary>
+        /// rptNhanXet control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptNhanXet;
     }
 }
