@@ -25,6 +25,26 @@ namespace KhoaHocTrucTuyen
 
 
         /// <summary>
+        /// lnkTrangChu control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkTrangChu;
+
+
+        /// <summary>
+        /// lnkTimKiem control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkTimKiem;
+
+
+        /// <summary>
         /// phHocVien control.
         /// </summary>
         /// <remarks>
@@ -32,6 +52,26 @@ namespace KhoaHocTrucTuyen
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.PlaceHolder phHocVien;
+
+
+        /// <summary>
+        /// lnkCuaToi control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkCuaToi;
+
+
+        /// <summary>
+        /// lnkHoSo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkHoSo;
 
 
         /// <summary>

@@ -6,41 +6,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title></title>
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
-    <link href="~/Content/site.css" rel="stylesheet" />
-    <asp:PlaceHolder runat="server"><script src="<%= ResolveUrl("~/Scripts/giao-dien.js") %>"></script></asp:PlaceHolder>
+    <link href="~/Content/site.css?v=4" rel="stylesheet" />
+    <asp:PlaceHolder runat="server"><script src="<%= ResolveUrl("~/Scripts/giao-dien.js") %>?v=4"></script></asp:PlaceHolder>
 </head>
 <body class="d-flex flex-column min-vh-100">
     <form id="form1" runat="server" class="d-flex flex-column flex-grow-1">
-        <nav class="navbar navbar-expand-md navbar-dark thanh-chinh">
+        <nav class="navbar navbar-expand-lg thanh-chinh">
             <div class="container">
-                <a class="navbar-brand fw-semibold" runat="server" href="~/Default.aspx">Khóa Học Trực Tuyến</a>
+                <a class="navbar-brand" href="<%= ResolveUrl("~/Default.aspx") %>">
+                    <svg class="logo" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2v17H3.5C5 12 8.5 6.5 14 2Z"/><path d="M16.5 6c4 3.5 6.5 8 7 13h-7Z"/><path d="M2 21.5h24c-1.5 3.300-4 5-7 5H9c-3 0-5.5-1.700-7-5Z"/></svg>Khóa Học Trực Tuyến</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuChinh"
                     aria-controls="menuChinh" aria-expanded="false" aria-label="Mở thực đơn">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="menuChinh">
-                    <ul class="navbar-nav me-auto">
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Default.aspx">Trang chủ</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/TimKiem.aspx">Tìm khóa học</a></li>
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item"><a id="lnkTrangChu" class="nav-link" runat="server" href="~/Default.aspx">Trang chủ</a></li>
+                        <li class="nav-item"><a id="lnkTimKiem" class="nav-link" runat="server" href="~/TimKiem.aspx">Tìm khóa học</a></li>
                         <asp:PlaceHolder ID="phHocVien" runat="server" Visible="false">
-                            <li class="nav-item"><a class="nav-link" runat="server" href="~/HocVien/Default.aspx">Khóa học của tôi</a></li>
-                            <li class="nav-item"><a class="nav-link" runat="server" href="~/HocVien/HoSo.aspx">Hồ sơ</a></li>
+                            <li class="nav-item"><a id="lnkCuaToi" class="nav-link" runat="server" href="~/HocVien/Default.aspx">Khóa học của tôi</a></li>
+                            <li class="nav-item"><a id="lnkHoSo" class="nav-link" runat="server" href="~/HocVien/HoSo.aspx">Hồ sơ</a></li>
                         </asp:PlaceHolder>
                         <asp:PlaceHolder ID="phAdmin" runat="server" Visible="false">
                             <li class="nav-item"><a class="nav-link" runat="server" href="~/Admin/Default.aspx">Quản trị</a></li>
                         </asp:PlaceHolder>
                     </ul>
-                    <button type="button" id="nutCheDo" class="btn btn-outline-light btn-sm me-md-3">Chế độ tối</button>
+                    <button type="button" id="nutCheDo" class="btn btn-vien btn-sm me-lg-3">Chế độ tối</button>
                     <asp:PlaceHolder ID="phKhach" runat="server">
                         <div class="d-flex gap-2 py-2 py-md-0">
-                            <a class="btn btn-outline-light btn-sm" runat="server" href="~/DangNhap.aspx">Đăng nhập</a>
-                            <a class="btn btn-light btn-sm" runat="server" href="~/DangKy.aspx">Đăng ký</a>
+                            <a class="btn btn-vien btn-sm" runat="server" href="~/DangNhap.aspx">Đăng nhập</a>
+                            <a class="btn btn-nhan btn-sm" runat="server" href="~/DangKy.aspx">Đăng ký</a>
                         </div>
                     </asp:PlaceHolder>
                     <asp:PlaceHolder ID="phThanhVien" runat="server" Visible="false">
                         <div class="d-flex align-items-center gap-3 py-2 py-md-0">
-                            <span class="text-white"><asp:Literal ID="litHoTen" runat="server" Mode="Encode" /></span>
-                            <asp:LinkButton ID="btnDangXuat" runat="server" CssClass="btn btn-outline-light btn-sm"
+                            <span class="fw-bold"><asp:Literal ID="litHoTen" runat="server" Mode="Encode" /></span>
+                            <asp:LinkButton ID="btnDangXuat" runat="server" CssClass="btn btn-vien btn-sm"
                                 CausesValidation="false" OnClick="btnDangXuat_Click">Đăng xuất</asp:LinkButton>
                         </div>
                     </asp:PlaceHolder>
@@ -52,8 +53,11 @@
             <asp:ContentPlaceHolder ID="NoiDung" runat="server" />
         </main>
         <asp:ContentPlaceHolder ID="CuoiTrang" runat="server" />
-        <footer class="border-top py-3 text-secondary small">
-            <div class="container">Đồ án Chuyên đề ASP.NET, Trường Đại học Trà Vinh. Lâm Hữu Minh, lớp DT24TTC8.</div>
+        <footer class="chan-trang">
+            <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <span>Đồ án Chuyên đề ASP.NET, Trường Đại học Trà Vinh. Lâm Hữu Minh, lớp DT24TTC8.</span>
+                <button type="button" id="nutChuyenDong" class="btn btn-vien btn-sm">Tắt chuyển động</button>
+            </div>
         </footer>
     </form>
     <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>

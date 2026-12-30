@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Linq;
 using System.Web.UI;
 using KhoaHocTrucTuyen.BLL;
 using KhoaHocTrucTuyen.Common;
@@ -11,7 +12,7 @@ namespace KhoaHocTrucTuyen
     {
         private const int SoNhanXet = 3;
 
-        protected int PhanTram { get; private set; }
+        private int soBaiQua;
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -23,15 +24,15 @@ namespace KhoaHocTrucTuyen
             DataTable dt = KhoaHocBLL.TimKiem("", null, null);
             litSoKhoaHoc.Text = dt.Rows.Count == 0
                 ? "Hiện chưa có khóa học nào."
-                : "Có " + dt.Rows.Count + " khóa học dành cho bạn.";
+                : "Có " + dt.Rows.Count + " khóa học, " + ThongKeBLL.LayTongQuan()["SoHocVien"]
+                    + " học viên đang học cùng bạn.";
             dsKhoaHoc.HienThi(dt);
+            rptDao.DataSource = dt.Rows.Cast<DataRow>().Where(kh => DiemDung(kh["AnhBia"]) > 0)
+                .GroupBy(kh => DiemDung(kh["AnhBia"])).OrderBy(nhom => nhom.Key)
+                .Select(nhom => dt.DefaultView[dt.Rows.IndexOf(nhom.First())]).ToList();
+            rptDao.DataBind();
             rptDanhMuc.DataSource = DanhMucBLL.LayDanhSach(true);
             rptDanhMuc.DataBind();
-
-            DataRow tongQuan = ThongKeBLL.LayTongQuan();
-            litDemKhoaHoc.Text = dt.Rows.Count.ToString("N0");
-            litDemHocVien.Text = ((int)tongQuan["SoHocVien"]).ToString("N0");
-            litDemDangKy.Text = ((int)tongQuan["SoLuotDangKy"]).ToString("N0");
 
             DataTable nhanXet = DanhGiaBLL.LayMoiNhat(SoNhanXet);
             pnlNhanXet.Visible = nhanXet.Rows.Count > 0;
@@ -44,6 +45,13 @@ namespace KhoaHocTrucTuyen
             }
         }
 
+        // Mỗi ảnh bìa mẫu là một hòn đảo trên đường bay. Khóa học dùng ảnh khác chỉ hiện trong danh sách.
+        protected int DiemDung(object anhBia)
+        {
+            return Array.IndexOf(new[] { "aspnet.jpg", "sqlserver.jpg", "ai-office.jpg", "uiux.jpg" },
+                System.IO.Path.GetFileName(Convert.ToString(anhBia))) + 1;
+        }
+
         protected void btnTim_Click(object sender, EventArgs e)
         {
             Response.Redirect("~/TimKiem.aspx?tuKhoa=" + Server.UrlEncode(txtTuKhoa.Text.Trim()));
@@ -53,6 +61,7 @@ namespace KhoaHocTrucTuyen
         private void HienThiHocTiep()
         {
             DataRow chon = null;
+            int phanTram = 0;
             foreach (DataRow kh in DangKyBLL.LayTheoHocVien(PhienDangNhap.MaND).Rows)
             {
                 int soBai = (int)kh["SoBai"];
@@ -61,10 +70,10 @@ namespace KhoaHocTrucTuyen
                 {
                     continue;
                 }
-                if (chon == null || soQua * 100 / soBai > PhanTram)
+                if (chon == null || soQua * 100 / soBai > phanTram)
                 {
                     chon = kh;
-                    PhanTram = soQua * 100 / soBai;
+                    phanTram = soQua * 100 / soBai;
                 }
             }
             if (chon == null)
@@ -74,8 +83,18 @@ namespace KhoaHocTrucTuyen
 
             pnlHocTiep.Visible = true;
             litHocTiep.Text = (string)chon["TenKH"];
-            litTienDo.Text = "Đã qua " + chon["SoBaiQua"] + " trên " + chon["SoBai"] + " bài";
+            int tongBai = (int)chon["SoBai"];
+            soBaiQua = (int)chon["SoBaiQua"];
+            rptChang.DataSource = Enumerable.Range(1, tongBai);
+            rptChang.DataBind();
+            litTienDo.Text = "Còn " + (tongBai - soBaiQua) + " chặng nữa là tới kho báu.";
             lnkHocTiep.NavigateUrl = "~/HocVien/BaiHoc.aspx?khoaHoc=" + chon["MaKH"];
+        }
+
+        // Chặng đã qua, chặng đang tới hoặc chặng còn xa.
+        protected string LopChang(int thuTu)
+        {
+            return thuTu <= soBaiQua ? "da-qua" : thuTu == soBaiQua + 1 ? "dang-toi" : "";
         }
     }
 }

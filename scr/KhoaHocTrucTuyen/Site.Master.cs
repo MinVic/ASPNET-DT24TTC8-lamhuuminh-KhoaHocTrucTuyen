@@ -1,5 +1,6 @@
 using System;
 using System.Web.UI;
+using System.Web.UI.HtmlControls;
 using KhoaHocTrucTuyen.Common;
 using KhoaHocTrucTuyen.Models;
 
@@ -18,12 +19,26 @@ namespace KhoaHocTrucTuyen
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            DanhDauThucDon();
             if (Request.IsAuthenticated)
             {
                 phKhach.Visible = false;
                 phThanhVien.Visible = true;
                 phHocVien.Visible = Context.User.IsInRole(VaiTro.HocVien);
                 phAdmin.Visible = Context.User.IsInRole(VaiTro.Admin);
+            }
+        }
+
+        // Đánh dấu mục thực đơn của trang đang mở.
+        private void DanhDauThucDon()
+        {
+            foreach (HtmlAnchor muc in new[] { lnkTrangChu, lnkTimKiem, lnkCuaToi, lnkHoSo })
+            {
+                if (string.Equals(muc.HRef, Request.AppRelativeCurrentExecutionFilePath, StringComparison.OrdinalIgnoreCase))
+                {
+                    muc.Attributes["class"] += " active";
+                    muc.Attributes["aria-current"] = "page";
+                }
             }
         }
 

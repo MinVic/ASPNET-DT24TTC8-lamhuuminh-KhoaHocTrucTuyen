@@ -13,12 +13,7 @@
         </div>
         <div class="chung-nhan">
             <div class="huy-hieu">
-                <svg viewBox="0 0 200 320" aria-hidden="true">
-                    <path d="M76 190l-24 116 48-30 48 30-24-116Z" fill="#c9551b" />
-                    <circle cx="100" cy="120" r="84" fill="#f47230" />
-                    <circle cx="100" cy="120" r="64" fill="none" stroke="#fff" stroke-width="5" />
-                    <path d="M69 122l22 23 42-48" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+                <span class="hinh-dao"><img src="<%= ResolveUrl("~/images/dao/kho-bau.webp") %>" alt="" /></span>
             </div>
             <div class="noi-dung">
                 <strong>Khóa Học Trực Tuyến</strong>

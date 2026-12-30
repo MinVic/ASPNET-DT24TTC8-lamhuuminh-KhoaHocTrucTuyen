@@ -42,7 +42,7 @@
                 <asp:Label ID="lblChuaCoBai" runat="server" CssClass="text-secondary" Text="Khóa học chưa có bài học." />
 
                 <h2 class="h5 mt-4">Đánh giá của học viên</h2>
-                <asp:Panel ID="pnlDanhGia" runat="server" CssClass="border rounded p-3 mb-3" DefaultButton="btnDanhGia">
+                <asp:Panel ID="pnlDanhGia" runat="server" CssClass="khung-the p-3 mb-3" DefaultButton="btnDanhGia">
                     <div class="mb-3">
                         <asp:Label runat="server" AssociatedControlID="ddlSoSao" CssClass="form-label">Số sao</asp:Label>
                         <asp:DropDownList ID="ddlSoSao" runat="server" CssClass="form-select w-auto">

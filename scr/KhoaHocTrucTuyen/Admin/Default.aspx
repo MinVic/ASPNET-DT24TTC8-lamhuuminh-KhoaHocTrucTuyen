@@ -3,19 +3,19 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="NoiDung" runat="server">
     <h1 class="h3 mb-4">Tổng quan</h1>
     <div class="row row-cols-2 row-cols-xl-4 g-3 mb-4">
-        <div class="col"><div class="border rounded p-3 h-100">
+        <div class="col"><div class="khung-the p-3 h-100">
             <p class="text-secondary mb-1">Khóa học</p>
             <p class="h4 mb-0"><asp:Literal ID="litSoKhoaHoc" runat="server" /></p>
         </div></div>
-        <div class="col"><div class="border rounded p-3 h-100">
+        <div class="col"><div class="khung-the p-3 h-100">
             <p class="text-secondary mb-1">Học viên</p>
             <p class="h4 mb-0"><asp:Literal ID="litSoHocVien" runat="server" /></p>
         </div></div>
-        <div class="col"><div class="border rounded p-3 h-100">
+        <div class="col"><div class="khung-the p-3 h-100">
             <p class="text-secondary mb-1">Lượt đăng ký</p>
             <p class="h4 mb-0"><asp:Literal ID="litSoLuotDangKy" runat="server" /></p>
         </div></div>
-        <div class="col"><div class="border rounded p-3 h-100">
+        <div class="col"><div class="khung-the p-3 h-100">
             <p class="text-secondary mb-1">Doanh thu dự kiến</p>
             <p class="h4 mb-0"><asp:Literal ID="litDoanhThu" runat="server" /></p>
         </div></div>
