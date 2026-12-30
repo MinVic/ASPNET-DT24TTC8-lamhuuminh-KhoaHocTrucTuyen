@@ -8,7 +8,7 @@
 - **Lớp:** DT24TTC8
 - **Email:** minhlh040392@tvu-onschool.edu.vn
 - **Số điện thoại:** 0775299773
-- **Giảng viên hướng dẫn:** ThS. Đoàn Phước Miền
+- **Giảng viên hướng dẫn:** TS. Đoàn Phước Miền
 
 ## 2. Giới thiệu đề tài
 Hệ thống **Website Chia sẻ Khóa học Trực tuyến** được xây dựng trên nền tảng **ASP.NET (C#)** và **Microsoft SQL Server**, hỗ trợ người dùng tìm kiếm, xem chi tiết, đăng ký và đánh giá các khóa học trực tuyến; đồng thời cung cấp trang quản trị giúp quản lý danh mục, giảng viên, khóa học, bài học, học viên và thống kê số liệu.
