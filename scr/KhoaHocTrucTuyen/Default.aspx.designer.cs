@@ -45,36 +45,6 @@ namespace KhoaHocTrucTuyen
 
 
         /// <summary>
-        /// litDemKhoaHoc control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litDemKhoaHoc;
-
-
-        /// <summary>
-        /// litDemHocVien control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litDemHocVien;
-
-
-        /// <summary>
-        /// litDemDangKy control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litDemDangKy;
-
-
-        /// <summary>
         /// pnlHocTiep control.
         /// </summary>
         /// <remarks>
@@ -92,6 +62,16 @@ namespace KhoaHocTrucTuyen
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litHocTiep;
+
+
+        /// <summary>
+        /// rptChang control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptChang;
 
 
         /// <summary>

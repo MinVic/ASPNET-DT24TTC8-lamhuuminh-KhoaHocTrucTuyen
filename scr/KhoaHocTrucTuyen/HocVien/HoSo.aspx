@@ -1,7 +1,7 @@
 <%@ Page Title="Hồ sơ cá nhân" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="HoSo.aspx.cs" Inherits="KhoaHocTrucTuyen.HocVien.HoSo" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="NoiDung" runat="server">
-    <h1 class="h3 mb-4">Hồ sơ cá nhân</h1>
+    <h1 class="mb-4">Hồ sơ cá nhân</h1>
     <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" role="status" />
     <div class="row g-5">
         <asp:Panel ID="pnlThongTin" runat="server" CssClass="col-md-6" DefaultButton="btnLuu">

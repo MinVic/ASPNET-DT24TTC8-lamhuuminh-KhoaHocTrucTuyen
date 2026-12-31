@@ -15,7 +15,8 @@ namespace KhoaHocTrucTuyen.HocVien
         protected int GiayDaXem { get; private set; }
         protected int SoGiayVideo { get; private set; }
         protected bool DaXemHetVideo { get; private set; }
-        protected int PhanTram { get; private set; }
+        protected bool VuaQuaBai { get; private set; }
+        protected bool DaXongKhoa { get; private set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -59,6 +60,8 @@ namespace KhoaHocTrucTuyen.HocVien
                 loi = "Bạn đúng " + kq.SoCauDung + " trên " + kq.SoCau + " câu, cần đúng "
                     + TienDoBLL.SoCauCanDung(kq.SoCau) + " câu. Bạn xem lại bài rồi thử lại nhé.";
             }
+
+            VuaQuaBai = kq.Qua;
 
             // Trả lời thiếu câu thì giữ nguyên các đáp án đã chọn.
             bool giuDapAn = kq.Loi != null;
@@ -107,11 +110,11 @@ namespace KhoaHocTrucTuyen.HocVien
         {
             litTenKH.Text = (string)KhoaHocBLL.LayTheoMa(MaKH)["TenKH"];
             int soQua = baiHoc.Select("NgayQua IS NOT NULL").Length;
-            PhanTram = baiHoc.Rows.Count == 0 ? 0 : soQua * 100 / baiHoc.Rows.Count;
+            DaXongKhoa = baiHoc.Rows.Count > 0 && soQua == baiHoc.Rows.Count;
             litTienDo.Text = "Đã qua " + soQua + " trên " + baiHoc.Rows.Count + " bài";
             rptBaiHoc.DataSource = baiHoc;
             rptBaiHoc.DataBind();
-            lnkChungNhan.Visible = baiHoc.Rows.Count > 0 && soQua == baiHoc.Rows.Count;
+            lnkChungNhan.Visible = DaXongKhoa;
             lnkChungNhan.NavigateUrl = "~/HocVien/ChungNhan.aspx?khoaHoc=" + MaKH;
 
             if (bai == null)
@@ -162,7 +165,8 @@ namespace KhoaHocTrucTuyen.HocVien
 
             if (daQua)
             {
-                litHuongDan.Text = "Bạn đã qua bài này ngày " + ((DateTime)bai["NgayQua"]).ToString("dd/MM/yyyy") + ".";
+                litTenCauHoi.Text = "Bạn đã qua bài này";
+                litHuongDan.Text = "Qua bài ngày " + ((DateTime)bai["NgayQua"]).ToString("dd/MM/yyyy") + ".";
             }
             else if (!DaXemHetVideo)
             {
@@ -194,7 +198,7 @@ namespace KhoaHocTrucTuyen.HocVien
         protected string TenTrangThai(object dong)
         {
             DataRowView bai = (DataRowView)dong;
-            return bai["NgayQua"] != DBNull.Value ? "Đã qua" : (bool)bai["DuocMo"] ? "Đang học" : "Đang khóa";
+            return bai["NgayQua"] != DBNull.Value ? "đã qua" : (bool)bai["DuocMo"] ? "đang mở" : "đang khóa";
         }
 
         // Bài bị khóa không có liên kết. Máy chủ vẫn kiểm tra lại nếu người dùng tự gõ địa chỉ.

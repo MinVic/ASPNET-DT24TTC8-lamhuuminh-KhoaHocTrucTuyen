@@ -273,6 +273,7 @@
     <Content Include="Scripts\mediapipe\wasm\vision_wasm_internal.js" />
     <Content Include="Scripts\mediapipe\wasm\vision_wasm_internal.wasm" />
     <Content Include="Scripts\nhin-man-hinh.js" />
+    <Content Include="Scripts\truot.js" />
     <Content Include="Site.Master" />
     <Content Include="TimKiem.aspx" />
     <Content Include="Web.config" />

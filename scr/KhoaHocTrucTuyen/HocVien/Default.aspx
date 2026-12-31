@@ -1,7 +1,7 @@
 <%@ Page Title="Khóa học của tôi" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="KhoaHocTrucTuyen.HocVien.KhoaHocCuaToi" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="NoiDung" runat="server">
-    <h1 class="h3 mb-4">Khóa học của tôi</h1>
+    <h1 class="mb-4">Khóa học của tôi</h1>
     <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" role="status" />
     <div class="table-responsive">
         <asp:GridView ID="gvKhoaHoc" runat="server" AutoGenerateColumns="false" GridLines="None" CssClass="table align-middle"
@@ -27,7 +27,7 @@
                             Visible='<%# !LaDaHuy(Eval("TrangThai")) && PhanTram(Eval("SoBaiQua"), Eval("SoBai")) == 100 %>' />
                         <asp:LinkButton runat="server" CssClass="btn btn-outline-danger btn-sm" Text="Hủy" CommandName="Huy"
                             CommandArgument='<%# Eval("MaKH") %>' Visible='<%# LaDangHoc(Eval("TrangThai")) %>'
-                            OnClientClick="return confirm('Hủy khóa học này?');" />
+                            OnClientClick="return hoiLai(this, 'Hủy khóa học này?', 'Bạn vẫn đăng ký lại được sau này.');" />
                         <asp:HyperLink runat="server" CssClass="btn btn-outline-secondary btn-sm" Text="Xem khóa học"
                             NavigateUrl='<%# "~/ChiTiet.aspx?id=" + Eval("MaKH") %>' Visible='<%# LaDaHuy(Eval("TrangThai")) %>' />
                     </ItemTemplate>

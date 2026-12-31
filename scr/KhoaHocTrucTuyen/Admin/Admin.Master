@@ -6,17 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title></title>
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
-    <link href="~/Content/site.css" rel="stylesheet" />
-    <asp:PlaceHolder runat="server"><script src="<%= ResolveUrl("~/Scripts/giao-dien.js") %>"></script></asp:PlaceHolder>
+    <link href="~/Content/site.css?v=5" rel="stylesheet" />
+    <asp:PlaceHolder runat="server"><script src="<%= ResolveUrl("~/Scripts/giao-dien.js") %>?v=5"></script></asp:PlaceHolder>
 </head>
 <body>
     <form id="form1" runat="server">
-        <header class="thanh-chinh text-white">
+        <header class="dau-trang">
             <div class="container-fluid d-flex flex-wrap align-items-center gap-3 py-2 px-4">
-                <span class="fw-semibold me-auto">Quản trị khóa học</span>
-                <button type="button" id="nutCheDo" class="btn btn-outline-light btn-sm">Chế độ tối</button>
+                <span class="navbar-brand me-auto"><svg class="bieu-tuong" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.600-5-2-9-2v14c4 0 7 .4 9 2 2-1.600 5-2 9-2V4c-4 0-7 .4-9 2Zm0 0v14" /></svg>Quản trị khóa học</span>
+                <button type="button" id="nutCheDo" class="btn btn-vien btn-sm">Chế độ tối</button>
                 <asp:Literal ID="litHoTen" runat="server" Mode="Encode" />
-                <asp:LinkButton ID="btnDangXuat" runat="server" CssClass="btn btn-outline-light btn-sm"
+                <asp:LinkButton ID="btnDangXuat" runat="server" CssClass="btn btn-vien btn-sm"
                     CausesValidation="false" OnClick="btnDangXuat_Click">Đăng xuất</asp:LinkButton>
             </div>
         </header>
@@ -39,5 +39,6 @@
             </div>
         </div>
     </form>
+    <script src="<%= ResolveUrl("~/Scripts/truot.js") %>?v=1"></script>
 </body>
 </html>
