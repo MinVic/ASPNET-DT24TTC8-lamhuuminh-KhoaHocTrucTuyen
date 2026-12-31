@@ -28,7 +28,7 @@
 
     try { datChuyenDong(localStorage.getItem('dungYen') === '1'); } catch (e) { /* giữ mặc định */ }
 
-    // Gửi biểu mẫu về chính trang đang mở thì không phải chuyển trang, nên bỏ hiệu ứng sóng.
+    // Gửi biểu mẫu về chính trang đang mở thì không phải chuyển trang, nên bỏ hiệu ứng trượt.
     window.addEventListener('pageswap', function (e) {
         var toi = e.activation && e.activation.entry && e.activation.entry.url;
         if (e.viewTransition && (goc.classList.contains('dung-yen') || (toi && toi.split('#')[0] === location.href.split('#')[0]))) {

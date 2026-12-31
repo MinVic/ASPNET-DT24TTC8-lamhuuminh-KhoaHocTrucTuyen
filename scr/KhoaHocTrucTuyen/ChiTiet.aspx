@@ -6,20 +6,20 @@
         <p>Khóa học không tồn tại hoặc đã đóng. <a runat="server" href="~/TimKiem.aspx">Tìm khóa học khác</a></p>
     </asp:Panel>
 
-    <asp:Panel ID="pnlKhoaHoc" runat="server">
+    <asp:Panel ID="pnlKhoaHoc" runat="server" CssClass="chi-tiet">
         <asp:Label ID="lblThongBao" runat="server" Visible="false" EnableViewState="false" role="status" />
-        <div class="row g-4">
+        <div class="row g-4 g-xl-5">
             <div class="col-lg-8">
                 <p class="text-secondary mb-1"><asp:Literal ID="litDanhMuc" runat="server" Mode="Encode" /></p>
-                <h1 class="h3"><asp:Literal ID="litTenKH" runat="server" Mode="Encode" /></h1>
-                <p class="text-secondary"><asp:Literal ID="litTomTat" runat="server" Mode="Encode" /></p>
-                <p class="giu-xuong-dong"><asp:Literal ID="litMoTa" runat="server" Mode="Encode" /></p>
+                <h1><asp:Literal ID="litTenKH" runat="server" Mode="Encode" /></h1>
+                <p class="text-secondary" data-lay="tomTat"><asp:Literal ID="litTomTat" runat="server" Mode="Encode" /></p>
+                <p class="giu-xuong-dong" data-lay="moTa"><asp:Literal ID="litMoTa" runat="server" Mode="Encode" /></p>
 
                 <h2 class="h5 mt-4">Danh sách bài học</h2>
                 <asp:Repeater ID="rptBaiHoc" runat="server">
-                    <HeaderTemplate><ol class="list-group mb-2"></HeaderTemplate>
+                    <HeaderTemplate><ol class="danh-sach-bai" data-lay="baiHoc"></HeaderTemplate>
                     <ItemTemplate>
-                        <li class="list-group-item">
+                        <li>
                             <div class="d-flex justify-content-between gap-3">
                                 <span><%#: Eval("TieuDe") %></span>
                                 <span class="text-secondary text-nowrap"><%#: Eval("ThoiLuongPhut") %> phút</span>
@@ -67,7 +67,7 @@
                 <asp:Repeater ID="rptDanhGia" runat="server">
                     <ItemTemplate>
                         <div class="border-bottom py-3">
-                            <p class="mb-1"><strong><%#: Eval("HoTen") %></strong> · <%#: Eval("SoSao") %>/5 sao
+                            <p class="mb-1"><strong><%#: Eval("HoTen") %></strong>, <%#: Eval("SoSao") %>/5 sao
                                 <span class="text-secondary small"><%#: Eval("NgayDanhGia", "{0:dd/MM/yyyy}") %></span></p>
                             <p class="giu-xuong-dong mb-0"><%#: Eval("NhanXet") %></p>
                         </div>
@@ -77,11 +77,11 @@
             </div>
 
             <div class="col-lg-4 order-first order-lg-last">
-                <div class="card">
+                <div class="card dinh-tren">
                     <asp:Image ID="imgAnhBia" runat="server" CssClass="card-img-top anh-bia" AlternateText="" GenerateEmptyAlternateText="true" />
                     <div class="card-body">
-                        <p class="h4"><asp:Literal ID="litHocPhi" runat="server" Mode="Encode" /></p>
-                        <p>Giảng viên: <asp:Literal ID="litGiangVien" runat="server" Mode="Encode" /></p>
+                        <p class="h4" data-lay="hocPhi"><asp:Literal ID="litHocPhi" runat="server" Mode="Encode" /></p>
+                        <p data-lay="giangVien">Giảng viên: <asp:Literal ID="litGiangVien" runat="server" Mode="Encode" /></p>
                         <asp:Button ID="btnDangKy" runat="server" Text="Đăng ký học" CssClass="btn btn-primary w-100"
                             CausesValidation="false" OnClick="btnDangKy_Click" />
                         <asp:HyperLink ID="lnkVaoHoc" runat="server" Text="Vào học" CssClass="btn btn-primary w-100" />

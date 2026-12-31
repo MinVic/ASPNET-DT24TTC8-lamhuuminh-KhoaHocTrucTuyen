@@ -27,10 +27,6 @@ namespace KhoaHocTrucTuyen
                 : "Có " + dt.Rows.Count + " khóa học, " + ThongKeBLL.LayTongQuan()["SoHocVien"]
                     + " học viên đang học cùng bạn.";
             dsKhoaHoc.HienThi(dt);
-            rptDao.DataSource = dt.Rows.Cast<DataRow>().Where(kh => DiemDung(kh["AnhBia"]) > 0)
-                .GroupBy(kh => DiemDung(kh["AnhBia"])).OrderBy(nhom => nhom.Key)
-                .Select(nhom => dt.DefaultView[dt.Rows.IndexOf(nhom.First())]).ToList();
-            rptDao.DataBind();
             rptDanhMuc.DataSource = DanhMucBLL.LayDanhSach(true);
             rptDanhMuc.DataBind();
 
@@ -43,13 +39,6 @@ namespace KhoaHocTrucTuyen
             {
                 HienThiHocTiep();
             }
-        }
-
-        // Mỗi ảnh bìa mẫu là một hòn đảo trên đường bay. Khóa học dùng ảnh khác chỉ hiện trong danh sách.
-        protected int DiemDung(object anhBia)
-        {
-            return Array.IndexOf(new[] { "aspnet.jpg", "sqlserver.jpg", "ai-office.jpg", "uiux.jpg" },
-                System.IO.Path.GetFileName(Convert.ToString(anhBia))) + 1;
         }
 
         protected void btnTim_Click(object sender, EventArgs e)
@@ -87,11 +76,11 @@ namespace KhoaHocTrucTuyen
             soBaiQua = (int)chon["SoBaiQua"];
             rptChang.DataSource = Enumerable.Range(1, tongBai);
             rptChang.DataBind();
-            litTienDo.Text = "Còn " + (tongBai - soBaiQua) + " chặng nữa là tới kho báu.";
+            litTienDo.Text = "Còn " + (tongBai - soBaiQua) + " bài nữa là nhận giấy chứng nhận.";
             lnkHocTiep.NavigateUrl = "~/HocVien/BaiHoc.aspx?khoaHoc=" + chon["MaKH"];
         }
 
-        // Chặng đã qua, chặng đang tới hoặc chặng còn xa.
+        // Bài đã qua, bài đang tới hoặc bài còn khóa.
         protected string LopChang(int thuTu)
         {
             return thuTu <= soBaiQua ? "da-qua" : thuTu == soBaiQua + 1 ? "dang-toi" : "";

@@ -62,8 +62,8 @@ namespace KhoaHocTrucTuyen
 
             Title = (string)kh["TenKH"];
             litTenKH.Text = (string)kh["TenKH"];
-            litDanhMuc.Text = kh["TenDM"] + " · " + kh["TrinhDo"];
-            litTomTat.Text = string.Format("{0:0.#} giờ · {1} học viên · {2}",
+            litDanhMuc.Text = kh["TenDM"] + ", " + kh["TrinhDo"].ToString().ToLower();
+            litTomTat.Text = string.Format("{0:0.#} giờ, {1} học viên, {2}",
                 kh["ThoiLuongGio"], kh["SoHocVien"], DinhDang.Diem(kh["DiemTrungBinh"]));
             litMoTa.Text = kh["MoTaChiTiet"].ToString();
             litGiangVien.Text = (string)kh["GiangVien"];

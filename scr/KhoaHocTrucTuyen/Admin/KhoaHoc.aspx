@@ -30,7 +30,7 @@
                             <asp:LinkButton runat="server" CssClass="btn btn-outline-secondary btn-sm" CommandName="DoiTrangThai"
                                 CommandArgument='<%# Eval("MaKH") %>' Text='<%# (bool)Eval("TrangThai") ? "Ẩn" : "Mở" %>' />
                             <asp:LinkButton runat="server" CssClass="btn btn-outline-danger btn-sm" CommandName="Xoa"
-                                CommandArgument='<%# Eval("MaKH") %>' Text="Xóa" OnClientClick="return confirm('Xóa khóa học cùng các bài học của nó?');" />
+                                CommandArgument='<%# Eval("MaKH") %>' Text="Xóa" OnClientClick="return hoiLai(this, 'Xóa khóa học cùng các bài học của nó?');" />
                         </div>
                     </ItemTemplate>
                 </asp:TemplateField>

@@ -1,33 +1,31 @@
 <%@ Page Title="Bài học" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="BaiHoc.aspx.cs" Inherits="KhoaHocTrucTuyen.HocVien.XemBaiHoc" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="DauTrang" runat="server">
-    <asp:Panel ID="pnlTienDo" runat="server" CssClass="dai-bien">
+    <asp:Panel ID="pnlTienDo" runat="server" CssClass="trang-vo dai-bai">
         <div class="container">
-            <div class="ten-khoa d-flex flex-wrap justify-content-between align-items-baseline gap-2">
-                <h1 class="h2 mb-0"><asp:Literal ID="litTenKH" runat="server" Mode="Encode" /></h1>
+            <div class="dau-muc">
+                <h1 class="h2"><asp:Literal ID="litTenKH" runat="server" Mode="Encode" /></h1>
                 <strong><asp:Literal ID="litTienDo" runat="server" /></strong>
             </div>
-            <ol id="hanhTrinh" class="hanh-trinh<%= VuaQuaBai ? " vua-qua" : IsPostBack ? "" : " moi-vao" %>" aria-label="Các bài trong khóa">
+            <%-- Các bài xếp thành dãy, kéo ngang được. Bài chưa mở thì có ổ khóa. --%>
+            <ol id="dayBai" class="day-bai<%= VuaQuaBai ? " vua-qua" : "" %>" aria-label="Các bài trong khóa">
                 <asp:Repeater ID="rptBaiHoc" runat="server">
                     <ItemTemplate>
-                        <li style="--thu-tu: <%# Container.ItemIndex %>">
-                            <a class="bai <%# LopBai(Container.DataItem) %>" <%# ThuocTinhLienKet(Container.DataItem) %>>
-                                <span class="hinh-dao">
-                                    <img src="<%# HinhDao(Container.ItemIndex) %>" alt="" />
-                                    <img class="co" src="<%# HinhVe %>co.webp" alt="" />
-                                    <img class="thuyen lac" src="<%# HinhVe %>thuyen.webp" alt="" />
-                                </span>
+                        <li>
+                            <a class="bai <%# LopBai(Container.DataItem) %>" draggable="false" <%# ThuocTinhLienKet(Container.DataItem) %>>
+                                <span class="so-bai"><%# Container.ItemIndex + 1 %></span>
                                 <strong><%#: Eval("TieuDe") %></strong>
                                 <small><%#: Eval("ThoiLuongPhut") %> phút, <%#: TenTrangThai(Container.DataItem) %></small>
                             </a>
                         </li>
                     </ItemTemplate>
                 </asp:Repeater>
-                <li class="kho-bau">
-                    <div class="bai <%= DaXongKhoa ? "" : "bi-dong" %>">
-                        <span class="hinh-dao"><img src="<%= HinhVe %>kho-bau.webp" alt="" /></span>
-                        <asp:HyperLink ID="lnkChungNhan" runat="server" Visible="false" CssClass="btn btn-nhan btn-sm" Text="Nhận giấy chứng nhận" />
-                        <% if (!DaXongKhoa) { %><strong>Kho báu</strong><small>Giấy chứng nhận khi qua hết các bài</small><% } %>
+                <li>
+                    <div class="bai <%= DaXongKhoa ? "da-qua" : "bi-dong" %>">
+                        <span class="so-bai so-cuoi"></span>
+                        <strong>Giấy chứng nhận</strong>
+                        <asp:HyperLink ID="lnkChungNhan" runat="server" Visible="false" CssClass="btn btn-nhan btn-sm" Text="Nhận giấy" />
+                        <% if (!DaXongKhoa) { %><small>Có khi qua hết các bài</small><% } %>
                     </div>
                 </li>
             </ol>
@@ -87,13 +85,22 @@
         </div>
     </asp:Panel>
 
+    <% if (VuaQuaBai) { %>
+    <%-- Pop-up chúc mừng, tự mở khi vừa qua bài (Scripts/truot.js). Nút bên trong lấy từ nút học tiếp trên trang. --%>
+    <template id="mauQuaBai">
+        <div class="qua-bai">
+            <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" /><path d="m24 41 11 11 22-23" /></svg>
+            <h2><%= DaXongKhoa ? "Bạn đã học xong khóa này" : "Bạn đã qua bài này" %></h2>
+            <p><%= DaXongKhoa ? "Giấy chứng nhận của bạn đã sẵn sàng." : "Bài tiếp theo đã mở." %></p>
+        </div>
+    </template>
+    <% } %>
     <div id="loiNhac" class="loi-nhac" role="status" hidden></div>
     <div id="manToi" class="man-toi" role="alertdialog" aria-labelledby="tieuDeToi" hidden>
         <strong id="tieuDeToi">Video đang chờ bạn</strong>
         <span id="lyDoToi"></span>
         <button type="button" id="nutHocTiep" class="btn btn-nhan">Học tiếp</button>
     </div>
-    <script src="<%= ResolveUrl("~/Scripts/hanh-trinh.js") %>?v=2"></script>
     <asp:PlaceHolder ID="phMaVideo" runat="server" Visible="false">
         <script src="<%= ResolveUrl("~/Scripts/hoc-tap.js") %>?v=3" defer></script>
         <script src="<%= ResolveUrl("~/Scripts/nhin-man-hinh.js") %>?v=2" defer></script>

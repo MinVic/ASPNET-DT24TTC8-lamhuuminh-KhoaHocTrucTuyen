@@ -2,7 +2,7 @@
 <%@ Register Src="~/Controls/DanhSachKhoaHoc.ascx" TagPrefix="uc" TagName="DanhSachKhoaHoc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="NoiDung" runat="server">
-    <h1 class="h3 mb-3">Tìm kiếm khóa học</h1>
+    <h1 class="mb-4">Tìm kiếm khóa học</h1>
     <asp:Panel ID="pnlTimKiem" runat="server" CssClass="row g-3 align-items-end mb-4" DefaultButton="btnTim">
         <div class="col-md-5">
             <asp:Label runat="server" AssociatedControlID="txtTuKhoa" CssClass="form-label">Từ khóa</asp:Label>

@@ -18,11 +18,6 @@ namespace KhoaHocTrucTuyen.HocVien
         protected bool VuaQuaBai { get; private set; }
         protected bool DaXongKhoa { get; private set; }
 
-        protected string HinhVe
-        {
-            get { return ResolveUrl("~/images/dao/"); }
-        }
-
         protected void Page_Load(object sender, EventArgs e)
         {
             // Thư viện nhận diện khuôn mặt chỉ được tải tệp từ chính web này, không gửi gì ra ngoài.
@@ -165,13 +160,13 @@ namespace KhoaHocTrucTuyen.HocVien
             bool daQua = bai["NgayQua"] != DBNull.Value;
             DataTable cauHoi = CauHoiBLL.LayTheoBaiHoc((int)bai["MaBH"]);
             btnNop.Visible = !daQua && DaXemHetVideo;
-            litTenCauHoi.Text = cauHoi.Rows.Count == 0 ? "Hoàn thành bài học" : "Rương câu hỏi";
+            litTenCauHoi.Text = cauHoi.Rows.Count == 0 ? "Hoàn thành bài học" : "Câu hỏi củng cố";
             btnNop.Text = cauHoi.Rows.Count == 0 ? "Đánh dấu đã học" : "Nộp câu trả lời";
 
             if (daQua)
             {
-                litTenCauHoi.Text = "Cắm cờ bài này rồi!";
-                litHuongDan.Text = "Bạn đã qua bài này ngày " + ((DateTime)bai["NgayQua"]).ToString("dd/MM/yyyy") + ".";
+                litTenCauHoi.Text = "Bạn đã qua bài này";
+                litHuongDan.Text = "Qua bài ngày " + ((DateTime)bai["NgayQua"]).ToString("dd/MM/yyyy") + ".";
             }
             else if (!DaXemHetVideo)
             {
@@ -203,13 +198,7 @@ namespace KhoaHocTrucTuyen.HocVien
         protected string TenTrangThai(object dong)
         {
             DataRowView bai = (DataRowView)dong;
-            return bai["NgayQua"] != DBNull.Value ? "đã cắm cờ" : (bool)bai["DuocMo"] ? "đang học" : "đang khóa";
-        }
-
-        // Bốn hình đảo lần lượt thay nhau theo thứ tự bài.
-        protected string HinhDao(int viTri)
-        {
-            return HinhVe + new[] { "web", "ui", "sql", "ai" }[viTri % 4] + ".webp";
+            return bai["NgayQua"] != DBNull.Value ? "đã qua" : (bool)bai["DuocMo"] ? "đang mở" : "đang khóa";
         }
 
         // Bài bị khóa không có liên kết. Máy chủ vẫn kiểm tra lại nếu người dùng tự gõ địa chỉ.

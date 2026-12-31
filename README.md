@@ -22,7 +22,7 @@ Hệ thống **Website Chia sẻ Khóa học Trực tuyến** được xây dự
   - Học đúng tiến trình: xem hết video và trả lời đúng ít nhất 2/3 câu hỏi củng cố thì bài tiếp theo mới mở. Máy chủ tự kiểm tra, sửa trang trên trình duyệt không qua được.
   - Nhắc tập trung: chuyển sang thẻ khác thì video dừng và màn hình tối xuống. Nếu bật webcam, quay đi khoảng 5 giây thì có lời nhắc; không thấy mặt khoảng 20 giây thì video mới dừng.
   - Nhận giấy chứng nhận khi qua hết các bài; chọn giao diện sáng hoặc tối, tắt được chuyển động.
-  - Trang chủ là chuyến bay qua quần đảo, mỗi hòn đảo là một khóa học; trang học bài hiện tiến trình thành hải trình, qua bài nào cắm cờ ở đảo đó.
+  - Thực đơn trượt theo chuột hoặc ngón tay, dãy khóa học kéo ngang được, xem khóa học và đăng nhập ngay trong pop-up, không phải tải lại trang.
 - **Phía quản trị (Admin):**
   - Quản lý danh mục, khóa học và bài học (thêm, sửa, xóa); khóa học đã có người đăng ký thì ẩn thay vì xóa.
   - Thêm giảng viên, khóa và mở tài khoản, cập nhật trạng thái lượt đăng ký.
@@ -33,7 +33,7 @@ Hệ thống **Website Chia sẻ Khóa học Trực tuyến** được xây dự
 - **Ngôn ngữ & Framework:** C#, ASP.NET Web Forms (.NET Framework)
 - **Cơ sở dữ liệu:** Microsoft SQL Server
 - **Giao diện:** Bootstrap 5.3, phông Be Vietnam Pro (giấy phép OFL)
-- **Hình 3D:** cảnh quần đảo tự dựng bằng Blender, xuất sẵn thành ảnh nên trang web không cần thư viện 3D
+- **Chuyển động:** tự viết bằng CSS và JavaScript (`Scripts/truot.js`), không dùng thêm thư viện; tắt được bằng nút ở chân trang
 - **Nhận diện khuôn mặt:** MediaPipe Tasks Vision 1.5.0 của Google (giấy phép Apache 2.0), chạy trong trình duyệt, không lưu và không gửi hình ảnh
 - **Công cụ phát triển:** Visual Studio 2022+, SQL Server Management Studio (SSMS)
 - **Quản lý mã nguồn:** Git & GitHub
@@ -79,5 +79,5 @@ Tài khoản `gv_an`, `gv_binh` là giảng viên gắn với khóa học, khôn
 | `DAL/` | Lớp truy cập dữ liệu, `DbHelper` và các câu lệnh SQL có tham số |
 | `Models/`, `Common/` | Lớp dữ liệu, xử lý vé đăng nhập và các hàm dùng chung |
 | `Controls/` | Danh sách khóa học dạng thẻ, dùng ở trang chủ và trang tìm kiếm |
-| `Content/`, `Scripts/`, `images/` | Bootstrap 5.3, CSS, phông chữ, mã theo dõi việc học, thư viện MediaPipe, ảnh bìa khóa học và cảnh 3D (`images/bay` là các khung hình của chuyến bay) |
+| `Content/`, `Scripts/`, `images/` | Bootstrap 5.3, CSS, phông chữ, mã theo dõi việc học, thư viện MediaPipe, ảnh bìa khóa học |
 | `App_Data/videos/` | Video bài học, chỉ phát qua `XemVideo.ashx` sau khi kiểm tra quyền |

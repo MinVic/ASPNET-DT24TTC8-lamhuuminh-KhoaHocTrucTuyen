@@ -45,16 +45,6 @@ namespace KhoaHocTrucTuyen
 
 
         /// <summary>
-        /// phHocVien control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.PlaceHolder phHocVien;
-
-
-        /// <summary>
         /// lnkCuaToi control.
         /// </summary>
         /// <remarks>
@@ -65,23 +55,23 @@ namespace KhoaHocTrucTuyen
 
 
         /// <summary>
-        /// lnkHoSo control.
+        /// lnkQuanTri control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkHoSo;
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkQuanTri;
 
 
         /// <summary>
-        /// phAdmin control.
+        /// lnkTaiKhoan control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.PlaceHolder phAdmin;
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkTaiKhoan;
 
 
         /// <summary>
@@ -112,6 +102,66 @@ namespace KhoaHocTrucTuyen
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litHoTen;
+
+
+        /// <summary>
+        /// rptMon control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptMon;
+
+
+        /// <summary>
+        /// phHocVien control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.PlaceHolder phHocVien;
+
+
+        /// <summary>
+        /// rptDangHoc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptDangHoc;
+
+
+        /// <summary>
+        /// phKhongHoc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.PlaceHolder phKhongHoc;
+
+
+        /// <summary>
+        /// phMucKhach control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.PlaceHolder phMucKhach;
+
+
+        /// <summary>
+        /// phMucHocVien control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.PlaceHolder phMucHocVien;
 
 
         /// <summary>

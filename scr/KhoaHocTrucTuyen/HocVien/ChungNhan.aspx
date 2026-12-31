@@ -13,7 +13,7 @@
         </div>
         <div class="chung-nhan">
             <div class="huy-hieu">
-                <span class="hinh-dao"><img src="<%= ResolveUrl("~/images/dao/kho-bau.webp") %>" alt="" /></span>
+                <svg viewBox="0 0 120 150" aria-hidden="true"><path class="day-lua" d="m38 84-14 58 22-10 14 16 14-16 22 10-14-58Z" /><circle class="vien-dau" cx="60" cy="54" r="50" /><circle class="mat-dau" cx="60" cy="54" r="40" /><path class="dau-tich" d="m42 55 13 13 25-27" /></svg>
             </div>
             <div class="noi-dung">
                 <strong>Khóa Học Trực Tuyến</strong>

@@ -3,51 +3,93 @@
 <html lang="vi">
 <head runat="server">
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title></title>
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
-    <link href="~/Content/site.css?v=4" rel="stylesheet" />
-    <asp:PlaceHolder runat="server"><script src="<%= ResolveUrl("~/Scripts/giao-dien.js") %>?v=4"></script></asp:PlaceHolder>
+    <link href="~/Content/site.css?v=5" rel="stylesheet" />
+    <asp:PlaceHolder runat="server"><script src="<%= ResolveUrl("~/Scripts/giao-dien.js") %>?v=5"></script></asp:PlaceHolder>
 </head>
 <body class="d-flex flex-column min-vh-100">
     <form id="form1" runat="server" class="d-flex flex-column flex-grow-1">
-        <nav class="navbar navbar-expand-lg thanh-chinh">
+        <header class="dau-trang">
             <div class="container">
                 <a class="navbar-brand" href="<%= ResolveUrl("~/Default.aspx") %>">
-                    <svg class="logo" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2v17H3.5C5 12 8.5 6.5 14 2Z"/><path d="M16.5 6c4 3.5 6.5 8 7 13h-7Z"/><path d="M2 21.5h24c-1.5 3.300-4 5-7 5H9c-3 0-5.5-1.700-7-5Z"/></svg>Khóa Học Trực Tuyến</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuChinh"
-                    aria-controls="menuChinh" aria-expanded="false" aria-label="Mở thực đơn">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="menuChinh">
-                    <ul class="navbar-nav mx-auto">
-                        <li class="nav-item"><a id="lnkTrangChu" class="nav-link" runat="server" href="~/Default.aspx">Trang chủ</a></li>
-                        <li class="nav-item"><a id="lnkTimKiem" class="nav-link" runat="server" href="~/TimKiem.aspx">Tìm khóa học</a></li>
-                        <asp:PlaceHolder ID="phHocVien" runat="server" Visible="false">
-                            <li class="nav-item"><a id="lnkCuaToi" class="nav-link" runat="server" href="~/HocVien/Default.aspx">Khóa học của tôi</a></li>
-                            <li class="nav-item"><a id="lnkHoSo" class="nav-link" runat="server" href="~/HocVien/HoSo.aspx">Hồ sơ</a></li>
-                        </asp:PlaceHolder>
-                        <asp:PlaceHolder ID="phAdmin" runat="server" Visible="false">
-                            <li class="nav-item"><a class="nav-link" runat="server" href="~/Admin/Default.aspx">Quản trị</a></li>
-                        </asp:PlaceHolder>
-                    </ul>
-                    <button type="button" id="nutCheDo" class="btn btn-vien btn-sm me-lg-3">Chế độ tối</button>
+                    <svg class="bieu-tuong" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.600-5-2-9-2v14c4 0 7 .4 9 2 2-1.600 5-2 9-2V4c-4 0-7 .4-9 2Zm0 0v14" /></svg>
+                    Khóa Học Trực Tuyến</a>
+
+                <%-- Thực đơn trượt: rê chuột hoặc kéo ngang để đổi mục, bảng nội dung trượt theo (Scripts/truot.js). --%>
+                <nav id="thucDon" class="thuc-don" aria-label="Thực đơn chính">
+                    <i class="con-truot" aria-hidden="true"></i>
+                    <a id="lnkTrangChu" runat="server" href="~/Default.aspx">
+                        <svg class="bieu-tuong" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z" /></svg>Trang chủ</a>
+                    <a id="lnkTimKiem" runat="server" href="~/TimKiem.aspx" data-bang="bangKhoaHoc">
+                        <svg class="bieu-tuong" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Zm0 13a3 3 0 0 1 3-3h11" /></svg>Khóa học</a>
+                    <a id="lnkCuaToi" runat="server" visible="false" href="~/HocVien/Default.aspx" data-bang="bangCuaToi">
+                        <svg class="bieu-tuong" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-2 6v6l5-3Z" /></svg>Của tôi</a>
+                    <a id="lnkQuanTri" runat="server" visible="false" href="~/Admin/Default.aspx">
+                        <svg class="bieu-tuong" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M16 4.500v5M8 14.500v5" /></svg>Quản trị</a>
+                    <a id="lnkTaiKhoan" runat="server" href="~/DangNhap.aspx" data-bang="bangTaiKhoan">
+                        <svg class="bieu-tuong" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 20c1-4 4-5 8-5s7 1 8 5" /></svg>Tài khoản</a>
+                </nav>
+
+                <div class="ben-phai">
+                    <button type="button" id="nutCheDo" class="btn btn-vien btn-sm">Chế độ tối</button>
                     <asp:PlaceHolder ID="phKhach" runat="server">
-                        <div class="d-flex gap-2 py-2 py-md-0">
-                            <a class="btn btn-vien btn-sm" runat="server" href="~/DangNhap.aspx">Đăng nhập</a>
-                            <a class="btn btn-nhan btn-sm" runat="server" href="~/DangKy.aspx">Đăng ký</a>
-                        </div>
+                        <a class="btn btn-primary btn-sm" runat="server" href="~/DangNhap.aspx" data-mo-bieu-mau="1">Đăng nhập</a>
                     </asp:PlaceHolder>
                     <asp:PlaceHolder ID="phThanhVien" runat="server" Visible="false">
-                        <div class="d-flex align-items-center gap-3 py-2 py-md-0">
-                            <span class="fw-bold"><asp:Literal ID="litHoTen" runat="server" Mode="Encode" /></span>
-                            <asp:LinkButton ID="btnDangXuat" runat="server" CssClass="btn btn-vien btn-sm"
-                                CausesValidation="false" OnClick="btnDangXuat_Click">Đăng xuất</asp:LinkButton>
-                        </div>
+                        <strong class="ho-ten"><asp:Literal ID="litHoTen" runat="server" Mode="Encode" /></strong>
                     </asp:PlaceHolder>
                 </div>
             </div>
-        </nav>
+        </header>
+
+        <div id="bang" class="bang">
+            <div class="ray">
+                <section id="bangKhoaHoc">
+                    <h2 class="h5">Chọn theo môn</h2>
+                    <div class="luoi-muc">
+                        <asp:Repeater ID="rptMon" runat="server">
+                            <ItemTemplate>
+                                <a href="<%#: ResolveUrl("~/TimKiem.aspx?danhMuc=" + Eval("MaDM")) %>" class="mon-<%# ((int)Eval("MaDM") - 1) % 4 + 1 %>">
+                                    <%#: Eval("TenDM") %><small><%#: Eval("MoTa") %></small></a>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </div>
+                    <a class="btn btn-vien btn-sm mt-3" runat="server" href="~/TimKiem.aspx">Xem tất cả khóa học</a>
+                </section>
+                <asp:PlaceHolder ID="phHocVien" runat="server" Visible="false">
+                    <section id="bangCuaToi">
+                        <h2 class="h5">Bạn đang học dở</h2>
+                        <div class="luoi-muc mot-cot">
+                            <asp:Repeater ID="rptDangHoc" runat="server">
+                                <ItemTemplate>
+                                    <a href="<%#: ResolveUrl("~/HocVien/BaiHoc.aspx?khoaHoc=" + Eval("MaKH")) %>">
+                                        <%#: Eval("TenKH") %><small>Đã qua <%# Eval("SoBaiQua") %> trên <%# Eval("SoBai") %> bài</small></a>
+                                </ItemTemplate>
+                            </asp:Repeater>
+                            <asp:PlaceHolder ID="phKhongHoc" runat="server" Visible="false"><p class="mb-0">Bạn chưa có khóa nào đang học dở.</p></asp:PlaceHolder>
+                        </div>
+                        <a class="btn btn-vien btn-sm mt-3" runat="server" href="~/HocVien/Default.aspx">Xem khóa học của tôi</a>
+                    </section>
+                </asp:PlaceHolder>
+                <section id="bangTaiKhoan">
+                    <h2 class="h5">Tài khoản</h2>
+                    <div class="luoi-muc">
+                        <asp:PlaceHolder ID="phMucKhach" runat="server">
+                            <a runat="server" href="~/DangNhap.aspx" data-mo-bieu-mau="1">Đăng nhập<small>Vào học tiếp bài đang dở</small></a>
+                            <a runat="server" href="~/DangKy.aspx" data-mo-bieu-mau="1">Đăng ký<small>Tạo tài khoản học viên</small></a>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="phMucHocVien" runat="server" Visible="false">
+                            <a runat="server" href="~/HocVien/HoSo.aspx">Hồ sơ<small>Sửa thông tin, đổi mật khẩu</small></a>
+                        </asp:PlaceHolder>
+                        <asp:LinkButton ID="btnDangXuat" runat="server" Visible="false" CausesValidation="false"
+                            OnClick="btnDangXuat_Click">Đăng xuất<small>Thoát khỏi máy này</small></asp:LinkButton>
+                    </div>
+                </section>
+            </div>
+        </div>
+
         <asp:ContentPlaceHolder ID="DauTrang" runat="server" />
         <main class="container py-4 flex-grow-1">
             <asp:ContentPlaceHolder ID="NoiDung" runat="server" />
@@ -60,6 +102,6 @@
             </div>
         </footer>
     </form>
-    <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/truot.js") %>?v=1"></script>
 </body>
 </html>

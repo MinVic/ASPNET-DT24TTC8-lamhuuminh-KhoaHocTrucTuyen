@@ -18,7 +18,7 @@
                         <asp:LinkButton runat="server" CssClass="btn btn-outline-secondary btn-sm" CausesValidation="false" CommandName="ChonSua"
                             CommandArgument='<%# Eval("MaCH") %>' Text="Sửa" />
                         <asp:LinkButton runat="server" CssClass="btn btn-outline-danger btn-sm" CausesValidation="false" CommandName="Xoa"
-                            CommandArgument='<%# Eval("MaCH") %>' Text="Xóa" OnClientClick="return confirm('Bạn chắc chắn muốn xóa?');" />
+                            CommandArgument='<%# Eval("MaCH") %>' Text="Xóa" OnClientClick="return hoiLai(this, 'Bạn chắc chắn muốn xóa?');" />
                     </ItemTemplate>
                 </asp:TemplateField>
             </Columns>
