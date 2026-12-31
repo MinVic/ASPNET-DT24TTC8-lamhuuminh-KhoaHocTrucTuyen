@@ -2,7 +2,7 @@
 
 - **Đề tài:** Xây dựng website chia sẻ khóa học trực tuyến
 - **Sinh viên thực hiện:** Lâm Hữu Minh — MSSV: 170124943 — Lớp: DT24TTC8
-- **Thời gian:** Tuần 04 (11/01/2027 – 17/01/2027). Các công việc dưới đây được làm sớm, hoàn thành ngày 30/12/2026.
+- **Thời gian:** Tuần 04 (11/01/2027 – 17/01/2027). Các công việc dưới đây được làm sớm, hoàn thành ngày 31/12/2026.
 
 ## 1. Công việc đã hoàn thành
 - **Học đúng tiến trình:** bài sau chỉ mở khi đã xem hết video và trả lời đúng ít nhất 2/3 câu hỏi của bài trước. Máy chủ tính thời gian xem và chấm câu trả lời.
@@ -11,16 +11,17 @@
 - **Video:** 7 video mẫu tự làm, phát ngay trong web; máy chủ kiểm tra quyền trước khi phát. Quản trị viên tải được video MP4 lên.
 - **Giao diện:** làm lại toàn bộ theo hình ảnh trang vở ô ly và mực tím. Thực đơn trượt theo chuột hoặc ngón tay, dãy khóa học kéo ngang được, xem khóa học, đăng nhập và đăng ký ngay trong pop-up. Có chế độ tối, nút tắt chuyển động, biểu đồ thống kê, giấy chứng nhận in được.
 - **Cơ sở dữ liệu:** thêm bảng `CauHoi`, `TienDoBaiHoc` và cột `BaiHoc.SoGiayVideo`, tổng cộng 8 bảng.
+- **Báo cáo đồ án:** cập nhật Chương 3, 4, 5 cho khớp với website: 8 bảng, học đúng tiến trình, nhắc tập trung, thực đơn trượt và cửa sổ nổi. Chụp lại toàn bộ ảnh giao diện ngày 31/12/2026. Phần nội dung dài 50 trang.
 
 ## 2. Kết quả kiểm tra
 - Mã nguồn biên dịch thành công với thư viện tham chiếu .NET Framework 4.8.
 - 131 bước kiểm tra tự động trên trình duyệt đều đạt, gồm thực đơn trượt, pop-up và các cách học gian: tua video, báo khống thời gian xem, tự gõ địa chỉ bài đang khóa. Việc thử dùng SQL Server 2022 và môi trường Mono trên Linux.
-- Phần webcam được thử bằng hình giả lập, chưa thử với webcam thật.
+- Website đã biên dịch không lỗi và chạy được trên Visual Studio 2022 với IIS Express; các trang trong Chương 4 được chụp từ bản chạy này.
+- Phần webcam trong kiểm tra tự động dùng hình giả lập.
 
 ## 3. Công việc chưa hoàn thành
-- Chưa chạy thử các chức năng mới trên Visual Studio 2022 và với webcam thật.
-- Báo cáo đồ án chưa cập nhật hai bảng mới và các ảnh giao diện mới.
+- Chưa đo độ chính xác của phần nhắc bằng webcam trên nhiều người và nhiều điều kiện ánh sáng.
+- Chưa thử giao diện trên điện thoại thật.
 
 ## 4. Kế hoạch tiếp theo
-- Chạy thử trên Visual Studio 2022, chụp lại ảnh kết quả.
-- Cập nhật Chương 3 và Chương 4 của báo cáo cho khớp với website.
+- Đọc lại báo cáo, điền tháng trên bìa, in và nộp.
